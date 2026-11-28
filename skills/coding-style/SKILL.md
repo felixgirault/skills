@@ -12,7 +12,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 - Every code change goes on its branch (`feature-*` or `fix-*`, created from an up-to-date `main` if you are on it). A change to behavior updates the spec in the same commit (`spec` skill).
 - Unless you are the builder, hand a change that takes several steps or implements an ADR to the `builder` subagent, with a brief (what to change and why, the files involved) and its branch; then relay its report. The brief carries the decisions; the builder only implements them, never delegating.
 - As the caller, when the change has several steps (an ADR's plan, or steps you split it into), start a fresh builder for each step with a new `Agent` call, never `SendMessage` to an earlier one, so its context holds only that step. Its brief names the step and the steps already committed on the branch. After the last step, run the full suite and the type checker yourself, once, and report what fails.
-- Make a small, contained change yourself, following Build, Check and Report below.
+- Make a small, contained change yourself, following the rules below.
 - Never push or open a pull request unless asked.
 
 ## Build
@@ -36,6 +36,19 @@ Formatting is the project formatter's job; never hand-tune layout.
 - Run the linter and fix what breaks.
 - Reread the whole diff and remove anything the change doesn't need.
 
+## Debt
+
+- Log what you hit on your path and leave unfixed, when the next person would trip on it too: it cost you time, or it can hide a bug. Not an audit: skip what you only noticed in passing.
+  - Surprises: an API, tool or doc that behaves unlike what it says, a README command that fails.
+  - Flakiness: a test, build or command that passed only on retry.
+  - Limits, always: a workaround or shortcut you took, a case left unhandled (even one the brief is silent on), a test skipped or that you couldn't write.
+  - Friction that cost you time: a slow build or test, a missing tool, a test or lint already failing before you started.
+- The debt doc is `docs/debt.md` unless the repo names another. Create it, and its folder, if missing; a missing doc or folder never means no debt.
+- Not debt: what you fixed on the branch (the commit says it), planned work (`roadmap` skill), a trade-off the brief or ADR already records, style you would have written differently.
+- One terse entry per cause, not per symptom: what, where (file, command), how it showed, and the fix if you know it. Update an existing entry rather than adding a twin.
+- Commit an entry with the step that hit it, or on its own when no step did (found while reading or running the checks).
+- Remove an entry in the commit that fixes it.
+
 ## Report
 
 End with:
@@ -43,7 +56,7 @@ End with:
 - Each commit: its hash and subject, what it changes and why, in a line or two.
 - Each decision the brief or request didn't settle (a library, a structure, a trade-off): what you chose and why.
 - Each departure from the brief or request: what it said, what you did instead, and why.
-- Each debt entry you added (Debt below).
+- Each debt entry you added (Debt above), or "No debt hit" when you added none, after going over what cost you time or what you left unhandled. Anything this report calls unhandled, a workaround or a skipped test has its entry; add the missing ones before reporting.
 - What the checks returned: which test commands you ran and when, and anything left undone.
 
 ## Precedence
@@ -77,18 +90,6 @@ End with:
 ## Comments
 
 - `@see <url>` above borrowed algorithms; the formula above dense maths. Little else.
-
-## Debt
-
-- Log in the project's debt doc (`docs/debt.md` unless the repo has one) what you hit on your path and leave unfixed, when the next person would trip on it too: it cost you time, or it can hide a bug. Not an audit: skip what you only noticed in passing.
-  - Surprises: an API, tool or doc that behaves unlike what it says, a README command that fails.
-  - Flakiness: a test, build or command that passed only on retry.
-  - Limits, always: a workaround or shortcut you took, a case left unhandled, a test skipped or that you couldn't write.
-  - Friction that cost you time: a slow build or test, a missing tool, a test or lint already failing before you started.
-- Not debt: what you fixed on the branch (the commit says it), planned work (`roadmap` skill), a deliberate trade-off (the ADR), style you would have written differently.
-- One terse entry per cause, not per symptom: what, where (file, command), how it showed, and the fix if you know it. Update an existing entry rather than adding a twin.
-- Commit an entry with the step that hit it, or on its own when no step did (found while reading or running the checks).
-- Remove an entry in the commit that fixes it.
 
 ## Commits
 
