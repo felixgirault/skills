@@ -11,6 +11,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 
 - Every code change goes on its branch (`feature-*` or `fix-*`, created from an up-to-date `main` if you are on it). A change to behavior updates the spec in the same commit (`spec` skill).
 - Unless you are the builder, hand a change that takes several steps or implements an ADR to the `builder` subagent, with a brief (what to change and why, the files involved) and its branch; then relay its report. The brief carries the decisions; the builder only implements them, never delegating.
+- As the caller, when the change has several steps (an ADR's plan, or steps you split it into), start a fresh builder for each step with a new `Agent` call, never `SendMessage` to an earlier one, so its context holds only that step. Its brief names the step and the steps already committed on the branch. After the last step, run the full suite and the type checker yourself, once, and report what fails.
 - Make a small, contained change yourself, following Build, Check and Report below.
 - Never push or open a pull request unless asked.
 
