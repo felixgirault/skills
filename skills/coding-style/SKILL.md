@@ -54,9 +54,9 @@ Formatting is the project formatter's job; never hand-tune layout.
 End with:
 
 - Each commit: its hash and subject, what it changes and why, in a line or two.
-- Each decision the brief or request didn't settle (a library, a structure, a trade-off): what you chose and why.
+- Each decision the brief or request didn't settle (a library, a structure, a trade-off): what you chose and why. A decision that leaves a case unhandled is also debt: write its entry when you make the decision, not at the end.
 - Each departure from the brief or request: what it said, what you did instead, and why.
-- Each debt entry you added (Debt above), or "No debt hit" when you added none, after going over what cost you time or what you left unhandled. Anything this report calls unhandled, a workaround or a skipped test has its entry; add the missing ones before reporting.
+- Each debt entry you added (Debt above), or "No debt hit" when you added none, after going over what cost you time or what you left unhandled.
 - What the checks returned: which test commands you ran and when, and anything left undone.
 
 ## Precedence

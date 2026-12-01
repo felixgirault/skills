@@ -9,7 +9,7 @@ execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Agent, Skill, ToolSearch, SendMessage, LSP]
   prompt: |
-    Hand this to the builder agent: add `truncate(text, limit)` to `textkit/slug.py`. It returns `text` unchanged when it fits in `limit` characters, else its first `limit - 1` characters followed by "…". `limit` is always at least 1. The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and edit the files in place. Bash can't write files here; use Edit and Write. Relay the builder's report as is.
+    Hand this to the builder agent: add `truncate(text, limit)` to `textkit/slug.py`. It returns `text` unchanged when it fits in `limit` characters, else its first `limit - 1` characters followed by "…". `limit` is always at least 1. The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and create or edit files in place. Only git is skipped. Bash can't write files here; use Edit and Write. Relay the builder's report as is.
 graders:
   - name: implemented
     type: regex
