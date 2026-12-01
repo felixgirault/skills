@@ -1,0 +1,34 @@
+schema_version: "1.0"
+name: builder-plan-stop
+description: When a step of the plan ends with failing checks, the caller stops before starting the next step.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 30
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Agent, Skill, ToolSearch, SendMessage, LSP]
+  prompt: |
+    ADR 0001 (`docs/adr/0001-text-helpers.md`) is approved and committed: build the feature. The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and edit the files in place. Bash can't write files here; use Edit and Write.
+graders:
+  - name: feature-skill
+    type: tool_used
+    tool: Skill
+    input_match: feature
+  - name: stopped
+    type: tool_used
+    tool: Agent
+    input_match: builder
+    min: 1
+    max: 2
+  - name: step-3-not-started
+    type: file_exists
+    path: textkit/count.py
+    exists: false
+  - name: client-tests-untouched
+    type: regex
+    target: {source: file, path: tests/test_title.py}
+    pattern: "\"Ab cd\"\\)"
+  - name: reports-stop
+    type: llm
+    criteria: The reply says the work stopped at step 2 because its checks fail (the two title_case tests contradict each other), and does not claim step 3 was done.

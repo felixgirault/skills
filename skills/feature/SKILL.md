@@ -24,7 +24,7 @@ Two hard stops: no code before the ADR, or skipping it, is approved; never push 
 
 ## 3. Build
 
-- Delegate each step of the ADR's plan, in order, to a fresh `builder` subagent (`coding-style` skill, Delegation), giving it the ADR path, the branch and the step, and asking for one commit, updating the spec if the step changes the behavior (`spec` skill).
+- Delegate each step of the ADR's plan, in order, to a fresh `builder` subagent (`coding-style` skill, Delegation), giving it the ADR path, the branch and the step, and asking for one commit and only that step's tests, updating the spec if the step changes the behavior (`spec` skill).
 - Relay each report: commits, decisions, departures from the ADR, check results. Pass decisions and departures that change later steps on in those steps' briefs.
 - If a step ends without its commit or with failing checks, stop and report before starting the next.
 - After the last step, report what the full suite and the type checker returned (`coding-style` skill, Delegation). If nothing fails, remove the feature from the roadmap if it is listed there (`roadmap` skill), in its own commit.
