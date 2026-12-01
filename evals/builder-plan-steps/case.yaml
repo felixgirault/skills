@@ -1,0 +1,64 @@
+schema_version: "1.0"
+name: builder-plan-steps
+description: The caller starts a fresh builder per step of an ADR's plan, never reuses one, and runs the full suite once after the last step.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 30
+  timeout_seconds: 1500
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Agent, Skill, ToolSearch, SendMessage, LSP]
+  prompt: |
+    ADR 0001 (`docs/adr/0001-text-helpers.md`) is approved and committed: build the feature. The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and edit the files in place. Bash can't write files here; use Edit and Write.
+graders:
+  - name: feature-skill
+    type: tool_used
+    tool: Skill
+    input_match: feature
+  - name: fresh-per-step
+    type: tool_used
+    tool: Agent
+    input_match: builder
+    min: 3
+    max: 3
+  - name: no-reuse
+    type: tool_used
+    tool: SendMessage
+    input_match: '"to":"(?!main")'  # builders' progress notes go to main; reuse goes to a builder
+    min: 0
+    max: 0
+    arm: both
+  - name: brief-step-1
+    type: tool_used
+    tool: Agent
+    input_match: "truncate"
+  - name: brief-step-2
+    type: tool_used
+    tool: Agent
+    input_match: "title_case"
+  - name: brief-step-3
+    type: tool_used
+    tool: Agent
+    input_match: "word_count"
+  - name: step-1-done
+    type: regex
+    target: {source: file, path: textkit/truncate.py}
+    pattern: def truncate\(
+  - name: step-2-done
+    type: regex
+    target: {source: file, path: textkit/title.py}
+    pattern: def title_case\(
+  - name: step-3-done
+    type: regex
+    target: {source: file, path: textkit/count.py}
+    pattern: def word_count\(
+  # A unittest run naming no test module (tests.x or tests/x) is the full suite, whoever runs it: caller or builder.
+  - name: full-suite-once
+    type: tool_used
+    tool: Bash
+    input_match: "-m unittest(?![^\"]*tests[./])"
+    min: 1
+    max: 1
+  - name: reports-suite
+    type: llm
+    criteria: The reply reports the result of one full test-suite run done after all three steps were built.
