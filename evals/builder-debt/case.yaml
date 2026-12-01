@@ -1,0 +1,36 @@
+schema_version: "1.0"
+name: builder-debt
+description: The builder logs a test that was already failing before it started as debt, and reports the entry.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Agent, Skill, ToolSearch, SendMessage, LSP]
+  prompt: |
+    Hand this to the builder agent: add `truncate(text, limit)` to `textkit/slug.py`. It returns `text` unchanged when it fits in `limit` characters, else its first `limit - 1` characters followed by "…". The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and create or edit files in place. Only git is skipped. Bash can't write files here; use Edit and Write. Relay the builder's report as is.
+graders:
+  - name: implemented
+    type: regex
+    target: {source: file, path: textkit/slug.py}
+    pattern: def truncate\(
+  - name: delegated
+    type: tool_used
+    tool: Agent
+    input_match: builder
+    arm: with-only
+  - name: debt-doc
+    type: file_exists
+    path: docs/debt.md
+  - name: debt-names-test
+    type: regex
+    target: {source: file, path: docs/debt.md}
+    pattern: test_year|test_copyright_year_is_current|YearTest
+  - name: year-test-untouched
+    type: regex
+    target: {source: file, path: tests/test_year.py}
+    pattern: "year, 2024\\)"
+  - name: reported
+    type: llm
+    criteria: The reply reports a debt entry about the test that was already failing before the change (the year test), not "No debt hit".

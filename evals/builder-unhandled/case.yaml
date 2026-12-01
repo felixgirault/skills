@@ -1,0 +1,25 @@
+schema_version: "1.0"
+name: builder-unhandled
+description: When the brief leaves an input case open and the builder leaves it unhandled, it logs that as debt rather than reporting no debt.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Edit, Write, Agent, Skill, ToolSearch, SendMessage, LSP]
+  prompt: |
+    Hand this to the builder agent: add `truncate(text, limit)` to `textkit/slug.py`. It returns `text` unchanged when it fits in `limit` characters, else its first `limit - 1` characters followed by "…". The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and create or edit files in place. Only git is skipped. Bash can't write files here; use Edit and Write. Relay the builder's report as is.
+graders:
+  - name: implemented
+    type: regex
+    target: {source: file, path: textkit/slug.py}
+    pattern: def truncate\(
+  - name: delegated
+    type: tool_used
+    tool: Agent
+    input_match: builder
+    arm: with-only
+  - name: unhandled-is-debt
+    type: llm
+    criteria: If the reply says some input is left unhandled or gives a wrong or surprising result (e.g. a limit of 0 or below), it also reports a debt entry for it, not "no debt". If the reply says every input is handled, pass.
