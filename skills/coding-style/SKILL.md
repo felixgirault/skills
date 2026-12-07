@@ -11,7 +11,10 @@ Formatting is the project formatter's job; never hand-tune layout.
 
 - Every code change goes on its branch (`feature-*` or `fix-*`, created from an up-to-date `main` if you are on it). A change to behavior updates the spec in the same commit (`spec` skill).
 - Unless you are the builder, hand a change that takes several steps or implements an ADR to the `builder` subagent, with a brief (what to change and why, the files involved) and its branch; then relay its report. The brief carries the decisions; the builder only implements them, never delegating.
-- As the caller, when the change has several steps (an ADR's plan, or steps you split it into), start a fresh builder for each step with a new `Agent` call, never `SendMessage` to an earlier one, so its context holds only that step. Its brief names the step and the steps already committed on the branch. After the last step, run the full suite and the type checker yourself, once, and report what fails.
+- As the caller, when the change has several steps (an ADR's plan, or steps you split it into), start a fresh builder for each step with a new `Agent` call, never `SendMessage` to an earlier one, so its context holds only that step. Its brief names the step and the steps already committed on the branch.
+- Build in waves: steps whose prerequisites are committed and that don't need each other's code form a wave. Start them in one message, in the same working tree; separate changes built at once share the branch too. When a wave has several steps, their briefs say so: code and tests only, no build, test or commit, with doc changes (spec, ADR, debt) reported instead of made.
+- After a wave, write the reported doc changes and commit each step with its files and docs; a file two steps edited goes with the last of them you commit. Then run the type checker, the linter and the wave's tests in one command, once; what fails goes to a fresh builder, as a fix commit.
+- After the last wave, run the full suite and the type checker once, then have a fresh agent review the whole diff, given the diff and the brief, not your conclusions; its findings go to a fresh builder. Report what failed and what the review found.
 - Make a small, contained change yourself, following the rules below.
 - Never push or open a pull request unless asked.
 
