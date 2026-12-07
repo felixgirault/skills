@@ -23,6 +23,7 @@ The spec describes what the project does, for agents. It is not user documentati
 ## How
 
 - Terse: bullet points and short sentences, no prose and no filler.
+- One idea per sentence, one sentence per line: a grep then returns the sentence, not the paragraph, and Markdown renders it the same. Each sentence names its subject rather than "it" or "they", so it reads alone.
 - Edit the relevant section in place; the spec states what is true now, never a changelog.
 - Remove what is no longer true.
 - Update it in the same commit as the change it describes.
