@@ -73,6 +73,7 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 
 - One decision per cohesive change. A family of similar things can share one decision and be built one at a time.
 - Put prerequisites first, and make each step usable and reviewable on its own. Order the steps so none builds what a later one deletes.
+- Say which steps need which, so independent ones form a wave, built at once. A shared type or interface goes in its own first step.
 - When the work is large or uncertain, build a rough or cheap version first, and let the user's reaction to it decide the next step.
 - Deferred parts go, by name, to the roadmap or to the decision's "later" list.
 - To design something else while a build runs, work in a worktree from main and bring the branch back when done.
