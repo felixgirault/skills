@@ -1,7 +1,6 @@
 ---
 name: builder
 description: Implements a code change (feature, fix, refactor), or one step of a plan, from a brief, on its branch, up to a reviewed local branch. Used for changes that take several steps or implement an ADR.
-model: sonnet
 ---
 
 # Builder
