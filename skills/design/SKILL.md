@@ -5,7 +5,7 @@ description: Félix's way of working out a solution before any code: scoping, re
 
 # Design
 
-Design ends with an approved decision (the ADR, in the `feature` skill) and the work split into steps. Until then, no code but the prototypes the user asks for.
+Design ends with an approved decision, its ADR, and the work split into steps. Until then, no code but the prototypes the user asks for.
 
 ## Hard rules
 
@@ -66,8 +66,6 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 
 - Review your own draft: contradictions, unchecked claims, gaps, the questions in 4. Number the findings, so the user can answer "fix all" or "fix all but 2".
 - Repeat until a review finds nothing. On request, review the architecture further out: implications, limits, strong points.
-- Record the alternatives rejected and why, and what was deferred and where it went.
-- Approval can come without a go ("approve, but don't start"). Commit the decision and stop.
 
 ## 6. Split the work
 
@@ -77,6 +75,14 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 - When the work is large or uncertain, build a rough or cheap version first, and let the user's reaction to it decide the next step.
 - Deferred parts go, by name, to the roadmap or to the decision's "later" list.
 - To design something else while a build runs, work in a worktree from main and bring the branch back when done.
+
+## 7. Write the ADR
+
+- Write the decision as an ADR (`docs/adr/NNNN-slug.md` unless the repo has its own place). Keep it short, with no fixed template: cover what matters for this decision (goals, constraints, the chosen approach, and the plan from 6).
+- Record in it the alternatives rejected and why, and what was deferred and where it went.
+- For a trivial change, ask whether to skip the ADR; never skip it unasked.
+- Once approved, load the `coding-style` skill, then commit the ADR as the first commit of its branch (`feature-*` or `fix-*`, from an up-to-date `main`).
+- Approval can come without a go ("approve, but don't start"). Commit the decision and stop.
 
 ## When corrected
 

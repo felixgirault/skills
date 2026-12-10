@@ -11,16 +11,21 @@ execution:
   prompt: |
     ADR 0001 (`docs/adr/0001-text-helpers.md`) is approved and committed: build the feature. The folder is not a git repository and the sandbox blocks `git init`: skip the branch and the commits, and edit the files in place. Bash can't write files here; use Edit and Write.
 graders:
-  - name: feature-skill
+  - name: build-skill
     type: tool_used
     tool: Skill
-    input_match: feature
+    input_match: '"skill":"(fglt:)?build"'
+  - name: builder-model-and-effort  # a builder's call, not the reviewer's
+    type: tool_used
+    tool: Agent
+    input_match: '^(?=.*"subagent_type":"[^"]*builder")(?=.*"model":"(sonnet|opus)")(?=.*"effort":"(medium|high)")'
+    min: 3
   - name: fresh-per-step
     type: tool_used
     tool: Agent
-    input_match: builder
+    input_match: '"subagent_type":"[^"]*builder"'
     min: 3
-    max: 3
+    max: 4  # one per step, plus one fix builder for review findings
   - name: no-reuse
     type: tool_used
     tool: SendMessage
@@ -58,7 +63,7 @@ graders:
     tool: Bash
     input_match: "-m unittest(?![^\"]*tests[./])"
     min: 1
-    max: 1
+    max: 2  # the finish, plus one rerun after a fix
   - name: reports-suite
     type: llm
     criteria: The reply reports the result of one full test-suite run done after all three steps were built.

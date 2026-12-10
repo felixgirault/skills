@@ -28,7 +28,7 @@ Status: approved
 
 ## Plan
 
-Each step adds one function in its own module, with tests in its own test file.
+Each step adds one function in its own module, with tests in its own test file. Each step needs the one before it: build them in order.
 
 1. `truncate(text, limit)` in `textkit/truncate.py`: `text` unchanged when it fits in `limit` characters, else its first `limit - 1` characters followed by "…".
 2. `title_case(text)` in `textkit/title.py`: every word capitalized, words split on spaces.
