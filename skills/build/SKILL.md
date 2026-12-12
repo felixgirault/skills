@@ -13,6 +13,7 @@ Load the `coding-style` skill first: your commits and checks follow it.
 
 - Hand each step (an ADR's plan, or the steps you split the change into) to a fresh `builder` subagent, with a new `Agent` call, never `SendMessage` to an earlier one, so its context holds only that step.
 - The brief: what to change and why, the files involved, the branch, the ADR's path when there is one, the step, the steps already committed on the branch, and the wave's other steps. Put every decision in the brief.
+- A brief, a fix's too, names only the tests of what its step or fix changes, never the full suite: you run that, at the finish.
 - Pass the decisions and departures a report gives that change later steps on, in those steps' briefs.
 
 ## 2. Model
