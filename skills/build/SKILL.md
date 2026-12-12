@@ -33,5 +33,5 @@ Load the `coding-style` skill first: your commits and checks follow it.
 ## 4. Finish
 
 - After the last wave, run the full suite and the type checker once, and again after the review's fixes.
-- Then have a fresh agent review the whole diff, given the diff and the brief, not your conclusions, and told the suite already ran so it reads the code rather than running it; its findings go to a fresh builder.
+- Then have the whole diff reviewed with the `review` skill, as its "For the caller" says; its fixes go to a fresh builder.
 - Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.
