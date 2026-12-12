@@ -17,5 +17,5 @@ Two hard stops: no code before the ADR, or skipping it, is approved; never push 
 
 ## 3. Finish
 
-- If nothing fails and the roadmap lists the feature, remove it with the `roadmap` skill's Ship, in its own commit.
+- If nothing fails (no failing check, no must fix the review left) and the roadmap lists the feature, remove it with the `roadmap` skill's Ship, in its own commit.
 - Then give a few short, concrete ways for a human to try the feature by hand: the exact command, URL or input, and what they should see. Cover the main path and one edge case.

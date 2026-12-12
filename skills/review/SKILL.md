@@ -43,7 +43,10 @@ Start C alone, given the ADR's path, told to skip its code checks (style, tests,
 ## 3. Fix
 
 - In `build`: must and should fixes go to a fresh `builder`, as a fix commit. Outside it, you fix them yourself, as `coding-style` says. Nice to have are your call.
-- Then review only the fixes' diff, with A alone, since fixes bring bugs rather than bloat. Its must fixes get one more fix round, the last: at most two fix rounds in all. What is still left is reported, not fixed.
+- Then review only the fixes' diff, with A alone, since fixes bring bugs rather than bloat. Its must fixes get one more fix round, the last: at most two fix rounds in all. What is still left after it:
+  - A must fix: the review failed. Stop, put it first in the reply, and ask the user to pick: one more round, a fix by hand, or accepting it as debt.
+  - A should fix: an entry in the debt doc (`coding-style`'s Debt), committed.
+  - A nice to have: reported only.
 
 ## Run by hand
 
