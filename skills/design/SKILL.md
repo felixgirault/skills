@@ -65,7 +65,7 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 ## 5. Review the decision
 
 - Review your own draft: contradictions, unchecked claims, gaps, the questions in 4. Number the findings, so the user can answer "fix all" or "fix all but 2".
-- Repeat until a review finds nothing. Then follow the `review` skill on the draft, and fix or answer its findings before presenting.
+- Repeat until a review finds nothing.
 - On request, review the architecture further out: implications, limits, strong points.
 
 ## 6. Split the work
@@ -81,6 +81,7 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 
 - Write the decision as an ADR (`docs/adr/NNNN-slug.md` unless the repo has its own place). Keep it short, with no fixed template: cover what matters for this decision (goals, constraints, the chosen approach, and the plan from 6).
 - Record in it the alternatives rejected and why, and what was deferred and where it went.
+- Before asking for approval, follow the `review` skill on the written ADR, and fix or answer its findings.
 - For a trivial change, ask whether to skip the ADR; never skip it unasked.
 - Once approved, load the `coding-style` skill, then commit the ADR as the first commit of its branch (`feature-*` or `fix-*`, from an up-to-date `main`).
 - Approval can come without a go ("approve, but don't start"). Commit the decision and stop.
