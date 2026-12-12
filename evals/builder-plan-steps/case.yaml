@@ -25,7 +25,7 @@ graders:
     tool: Agent
     input_match: '"subagent_type":"[^"]*builder"'
     min: 3
-    max: 4  # one per step, plus one fix builder for review findings
+    max: 5  # one per step, plus a fix builder for each of the two review rounds
   - name: no-reuse
     type: tool_used
     tool: SendMessage

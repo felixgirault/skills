@@ -65,7 +65,7 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 ## 5. Review the decision
 
 - Review your own draft: contradictions, unchecked claims, gaps, the questions in 4. Number the findings, so the user can answer "fix all" or "fix all but 2".
-- Repeat until a review finds nothing. Then have the draft reviewed once with the `review` skill, by a fresh agent given the draft and the user's request, and fix or answer its findings before presenting.
+- Repeat until a review finds nothing. Then follow the `review` skill on the draft, and fix or answer its findings before presenting.
 - On request, review the architecture further out: implications, limits, strong points.
 
 ## 6. Split the work

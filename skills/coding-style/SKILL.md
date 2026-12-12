@@ -34,7 +34,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 - One build or test command at a time. Two at once fight over the build lock and the CPU.
 - Run the linter and fix what breaks.
 - Reread the whole diff and remove anything the change doesn't need.
-- Unless you are the builder, or the `build` skill reviews it at the finish: before reporting a change of more than a few lines, have it reviewed with the `review` skill.
+- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change of more than a few lines, follow the `review` skill.
 
 ## Debt
 

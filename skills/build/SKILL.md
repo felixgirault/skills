@@ -19,7 +19,6 @@ Load the `coding-style` skill first: your commits and checks follow it.
 
 - Each builder's `Agent` call sets `model` and `effort`: `sonnet` at `medium` for most steps, since the brief carries the decisions; at `high` when the step spans several modules or leaves the how open; `opus` at `medium` when a subtle mistake would still pass the tests (concurrency, a parser, caching, a data migration).
 - A builder that left its step unfinished or broke the tests is followed by one a rung up this ladder, `opus` at `high` at most; a lint fix keeps the step's level.
-- The review agent takes `opus` at `medium`.
 
 ## 3. Waves
 
@@ -33,5 +32,5 @@ Load the `coding-style` skill first: your commits and checks follow it.
 ## 4. Finish
 
 - After the last wave, run the full suite and the type checker once, and again after the review's fixes.
-- Then have the whole diff reviewed with the `review` skill, as its "For the caller" says; its fixes go to a fresh builder.
+- Then follow the `review` skill on the whole diff: its fixes are fix commits by fresh builders, at most two rounds.
 - Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.
