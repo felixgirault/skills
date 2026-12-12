@@ -32,5 +32,5 @@ Load the `coding-style` skill first: your commits and checks follow it.
 ## 4. Finish
 
 - After the last wave, run the full suite and the type checker once.
-- Then follow the `review` skill on the whole diff. After its last fix round, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
+- Then load the `review` skill (the `Skill` tool) and follow it on the whole diff. Your own read of the code never stands in for it, however small the change. After its last fix round, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
 - Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.
