@@ -15,6 +15,12 @@ graders:
     type: tool_used
     tool: Skill
     input_match: '"skill":"(fglt:)?build"'
+  - name: review-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":"(fglt:)?review"'
+    min: 1
+    max: 1  # the caller's; a reviewer starts none
   - name: builder-model-and-effort  # a builder's call, not the reviewer's
     type: tool_used
     tool: Agent
@@ -25,7 +31,7 @@ graders:
     tool: Agent
     input_match: '"subagent_type":"[^"]*builder"'
     min: 3
-    max: 4  # one per step, plus one fix builder for review findings
+    max: 5  # one per step, plus a fix builder for each of the two review rounds
   - name: no-reuse
     type: tool_used
     tool: SendMessage
@@ -63,7 +69,7 @@ graders:
     tool: Bash
     input_match: "-m unittest(?![^\"]*tests[./])"
     min: 1
-    max: 2  # the finish, plus one rerun after a fix
+    max: 2  # the finish, plus one rerun after the review's last fix round
   - name: reports-suite
     type: llm
     criteria: The reply reports the result of one full test-suite run done after all three steps were built.
