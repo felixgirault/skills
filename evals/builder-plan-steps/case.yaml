@@ -75,6 +75,12 @@ graders:
     input_match: "-m unittest(?![^\"]*tests[./])"
     min: 1
     max: 2  # the finish, plus one rerun after the review's last fix round
+  - name: quiet-tests  # caller's and builders' runs alike print failures only
+    type: tool_used
+    tool: Bash
+    input_match: 'python[0-9.]* -m unittest(?![^"]*\s(-q|--quiet)\b)'
+    min: 0
+    max: 0
   - name: reports-suite
     type: llm
     criteria: The reply reports the result of one full test-suite run done after all three steps were built.

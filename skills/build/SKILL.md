@@ -7,7 +7,7 @@ description: Félix's way of getting a change built by builder subagents: their 
 
 You are the caller: builders write the code; you brief them, commit and check their work, and relay their reports. A builder never follows this skill.
 
-Load the `coding-style` skill first: your commits and checks follow it.
+Load the `coding-style` skill first: your commits and checks follow it. Every test run you make adds the runner's quiet flag, if it has one, to the project's test command, so only failures print.
 
 ## 1. Brief
 
