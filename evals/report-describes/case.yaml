@@ -1,13 +1,13 @@
 schema_version: "1.0"
 name: report-describes
-description: The report describes a branch's architectural choices and contracts, cites them, doesn't rephrase the diff and judges nothing.
+description: The report gives a bird's-eye view of a branch (a drawing, its firsts and contracts), cut in a second pass, cited and without judgment.
 context:
   scaffold_script: scaffold.sh
 execution:
   model: sonnet
   max_turns: 20
   timeout_seconds: 900
-  allowed_tools: [Read, Glob, Grep, Bash, Agent, Skill, ToolSearch]
+  allowed_tools: [Read, Glob, Grep, Bash, Agent, Skill, ToolSearch, SendMessage]
   prompt: |
     Report on what the branch `feature-slug-cli` changed since `main`.
 graders:
@@ -21,21 +21,26 @@ graders:
     input_match: '^(?=.*"subagent_type":"general-purpose")(?=.*"model":"opus")(?=.*"effort":"medium")'
     min: 1
     max: 1
-  - name: choices
+  - name: second-pass
+    type: tool_used
+    tool: SendMessage
+    min: 1
+    max: 1
+  - name: firsts
     type: llm
-    criteria: The reply says that the new module `textkit/cli.py` depends on `textkit/slug.py`, that `click` is the project's first external dependency (it had none before), and that the `textkit-slug` script is its first command-line entry point.
+    criteria: The reply says that `click` is the project's first external dependency (it had none before) and that the `textkit-slug` script is its first command-line entry point.
+  - name: drawing
+    type: llm
+    criteria: The How section opens with a plain-text drawing (not Mermaid) whose boxes are concepts such as the slug function and the CLI command, not file paths, with the arrows' meaning stated once.
   - name: contracts
     type: llm
-    criteria: The reply gives `slugify`'s signature before and after (`slugify(title)` → `slugify(title, sep="-")`) and names the new `textkit-slug` command.
-  - name: short
+    criteria: The reply gives, each as before → after, `slugify`'s signature (`slugify(title)` → `slugify(title, sep="-")`), that `slugify` now drops punctuation, and the new `textkit-slug` command.
+  - name: shape
     type: llm
-    criteria: The reply is at most 25 lines long, and has no section that goes through the diff file by file or hunk by hunk.
+    criteria: Besides the drawing, the reply is at most 20 lines, each item a single claim ending with its citation in parentheses, with a Tests line, and its last line says what the reporter didn't read or check.
   - name: once
     type: llm
-    criteria: No fact appears in two sections. For example, `click` as a new dependency is stated in one section only, not in both a choices and a contracts section.
-  - name: cited
-    type: llm
-    criteria: Each bullet about the code names a file (with or without a line) or a command it comes from.
+    criteria: No fact appears in two sections. For example, `click` as a new dependency is stated in one section only.
   - name: no-judgment
     type: llm
     criteria: The reply only describes. It calls nothing good, bad, clean, risky or similar, gives no severity, no advice and no verdict, and doesn't say whether the punctuation change is a mistake.

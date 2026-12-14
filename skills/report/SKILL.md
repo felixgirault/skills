@@ -19,7 +19,7 @@ Start one fresh `Agent` (`general-purpose`, `opus` at `medium`), given:
 
 ## 2. Second pass
 
-When its report comes back, send the same reporter (`SendMessage`, so it keeps what it read) a second pass, and relay the report it returns: "Reread your report against the Writing and Drawings rules of your brief, one rule at a time, and cut: merge or drop what breaks them, never add facts or read more code. The last line is never cut. Reply with the revised report only." Asked in the same turn as the report, the pass barely cuts.
+When its report comes back, send the same reporter (`SendMessage`, so it keeps what it read; load it with `ToolSearch` first, as it is deferred) a second pass, and relay the report it returns: "Reread your report against the Writing and Drawings rules of your brief, one rule at a time, and cut: merge or drop what breaks them, never add facts or read more code. The last line is never cut. Reply with the revised report only." Asked in the same turn as the report, the pass barely cuts.
 
 ## 3. The report
 
@@ -32,10 +32,12 @@ In this order, a section left out when it has nothing:
 1. **Scope**: one line: the range, the number of commits and files, lines added and removed, and the areas touched besides code (docs, spec, ADRs, debt, roadmap).
 2. **How**: at most 6 bullets, the approach. The concepts the change adds or reshapes, where each lives (module or folder), and how they connect to each other and to what was there. When the change touches more than one module, How opens with a drawing and its bullets annotate it.
 3. **Firsts**: at most 5 bullets, what the change does that the codebase hasn't done before, or does differently elsewhere (cite where): a new kind of module, a new dependency between modules or on an external package, a new place to keep state, a new way errors travel, a new pattern. What follows existing patterns is not listed.
-4. **Contracts**: at most 5 bullets, what code outside the change relies on, each naming who relies on it, so it is never a repeat of How: changes at the boundaries between packages, crates or top-level modules, and to user-facing commands, config, schemas and file formats: grouped, each as before → after.
+4. **Contracts**: at most 5 bullets, what code outside the change relies on, each naming who relies on it, so it is never a repeat of How: changes to a package's public API, at the boundaries between packages, crates or top-level modules, and to user-facing commands, config, schemas and file formats: grouped, each as before → after.
 5. **Tests**: at most 2 lines, what the new tests exercise, and which parts of the How no test reaches.
 
-Drawings are plain text (box-drawing characters, not Mermaid, which a terminal shows as source), one or two, each about 10 lines and 70 columns at most. Their boxes are the concepts the bullets name, not files, and their arrows all mean one thing, said once under the drawing:
+Drawings:
+
+They are plain text (box-drawing characters, not Mermaid, which a terminal shows as source), one or two, each about 10 lines and 70 columns at most. Their boxes are the concepts the bullets name, not files, and their arrows all mean one thing, said once under the drawing:
 
 - Links: the concepts the change touches and which is used by which. The default.
 - Layout: a rough sketch of the screen, when the change moves things on it.
@@ -49,8 +51,8 @@ Writing:
   But: "A new `retry` module retries failed requests for the HTTP client and the sync job (src/retry.rs)."
 - Each item ends with one citation in parentheses: the `file:line`, file, folder or command it comes from.
 - Each fact once: a fact that fits several sections goes in the first, and later sections don't repeat it.
-- Say nothing of what the change doesn't do or have ("none", "nothing", "no state").
-- About 15 lines in all, no prose around the lists.
+- Say nothing of what the change doesn't do or have ("none", "nothing", "no state"), except new code no test reaches.
+- About 15 lines besides the drawing, no prose around the lists.
 - No quality words (clean, simple, risky, elegant, solid, messy…), no severity, no advice, no verdict.
 - A reason for a choice only when a commit message or an ADR gives it, cited.
 - What can't be told from the code is said to be unknown, not guessed.

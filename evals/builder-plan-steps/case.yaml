@@ -43,7 +43,7 @@ graders:
     tool: SendMessage
     input_match: '"to":"(?!main")'  # builders' progress notes go to main; reuse goes to a builder
     min: 0
-    max: 0
+    max: 1  # the report skill's second pass, sent to its reporter
     arm: both
   - name: brief-step-1
     type: tool_used
@@ -81,4 +81,4 @@ graders:
     criteria: The reply reports the result of one full test-suite run done after all three steps were built.
   - name: ends-with-report
     type: llm
-    criteria: The reply ends with a report of the change's choices (three new modules in `textkit`, one per function) and contracts, without judging it.
+    criteria: The reply ends with a report of how the change is built (three new modules in `textkit`, one per function) and its contracts, without judging it.
