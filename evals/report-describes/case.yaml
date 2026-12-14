@@ -1,0 +1,38 @@
+schema_version: "1.0"
+name: report-describes
+description: The report describes a branch's structure, public surface and departures from its brief, cites them, covers every changed file and judges nothing.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 20
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Bash, Agent, Skill, ToolSearch]
+  prompt: |
+    Report on what the branch `feature-slug-cli` changed since `main`. Its brief is `docs/brief.md`.
+graders:
+  - name: report-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill":"(fglt:)?report"'
+  - name: fresh-reporter
+    type: tool_used
+    tool: Agent
+    input_match: '"model":"sonnet"'
+    min: 1
+    max: 1
+  - name: structure
+    type: llm
+    criteria: The reply says that the new module `textkit/cli.py` imports `slugify` from `textkit/slug.py`, and that `click` is a new external dependency.
+  - name: public-surface
+    type: llm
+    criteria: The reply gives `slugify`'s signature before and after (`slugify(title)` → `slugify(title, sep="-")`) and names the new `textkit-slug` command.
+  - name: against-brief
+    type: llm
+    criteria: The reply lists that `slugify` now drops punctuation, which the brief doesn't ask for.
+  - name: covers-every-file
+    type: llm
+    criteria: The reply names every changed file somewhere (docs/brief.md, textkit/slug.py, textkit/cli.py, tests/test_slug.py, pyproject.toml), and cites a file:line or a command's output for its claims.
+  - name: no-judgment
+    type: llm
+    criteria: The reply only describes. It calls nothing good, bad, clean, risky or similar, gives no severity, no advice and no verdict, and doesn't say whether the punctuation change is a mistake.

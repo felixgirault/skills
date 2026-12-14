@@ -1,6 +1,6 @@
 ---
 name: build
-description: Félix's way of getting a change built by builder subagents: their briefs, the model each runs on, waves of steps, commits, checks and the final review. Use whenever a change takes several steps or implements an ADR ("build the ADR", "implement the plan", a fix or refactor in several steps), and from the `feature` skill once its ADR is approved.
+description: Félix's way of getting a change built by builder subagents: their briefs, the model each runs on, waves of steps, commits, checks, the final review and the report. Use whenever a change takes several steps or implements an ADR ("build the ADR", "implement the plan", a fix or refactor in several steps), and from the `feature` skill once its ADR is approved.
 ---
 
 # Build
@@ -34,4 +34,5 @@ Load the `coding-style` skill first: your commits and checks follow it.
 
 - After the last wave, run the full suite and the type checker once.
 - Then load the `review` skill (the `Skill` tool) and follow it on the whole diff. Your own read of the code never stands in for it, however small the change. After its last fix round, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
-- Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.
+- Then load the `report` skill and follow it on the branch, given the ADR or brief.
+- Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last, and ends with the report.
