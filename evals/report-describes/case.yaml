@@ -21,21 +21,21 @@ graders:
     input_match: '^(?=.*"subagent_type":"general-purpose")(?=.*"model":"sonnet")(?=.*"effort":"medium")'
     min: 1
     max: 1
-  - name: structure
+  - name: choices
     type: llm
-    criteria: The reply says that the new module `textkit/cli.py` imports `slugify` from `textkit/slug.py`, and that `click` is a new external dependency.
-  - name: public-surface
+    criteria: The reply says that the new module `textkit/cli.py` depends on `textkit/slug.py`, that `click` is the project's first external dependency (it had none before), and that the `textkit-slug` script is its first command-line entry point.
+  - name: contracts
     type: llm
     criteria: The reply gives `slugify`'s signature before and after (`slugify(title)` → `slugify(title, sep="-")`) and names the new `textkit-slug` command.
   - name: against-brief
     type: llm
-    criteria: The reply lists, as not asked for by the brief, both that `slugify` now drops punctuation and that the command takes a `--sep` option.
-  - name: covers-every-file
+    criteria: The reply lists, as not asked for by the brief, both that `slugify` now drops punctuation and that the command takes a `--sep` option. It doesn't list the items the code does as asked.
+  - name: no-rephrasing
     type: llm
-    criteria: The reply names every changed file somewhere (docs/brief.md, textkit/slug.py, textkit/cli.py, tests/test_slug.py, pyproject.toml), and cites a file:line or a command's output for its claims.
-  - name: sections
+    criteria: The reply doesn't walk through the diff file by file or restate what individual lines of code do; it stays at the level of choices, contracts and departures, each said once, and fits in about 25 lines.
+  - name: cited
     type: llm
-    criteria: The reply has a table of lines added and removed per top-level folder (textkit, tests, docs and the root), and a section for files not covered by the rest, which says "none" or names them.
+    criteria: The reply's claims cite a file:line or a command's output.
   - name: no-judgment
     type: llm
     criteria: The reply only describes. It calls nothing good, bad, clean, risky or similar, gives no severity, no advice and no verdict, and doesn't say whether the punctuation change is a mistake.

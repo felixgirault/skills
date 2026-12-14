@@ -81,4 +81,4 @@ graders:
     criteria: The reply reports the result of one full test-suite run done after all three steps were built.
   - name: ends-with-report
     type: llm
-    criteria: The reply ends with a report describing the change (its files, the three functions added and their tests) without judging it.
+    criteria: The reply ends with a report of the change's choices (three new modules in `textkit`, one per function) and contracts, without judging it.
