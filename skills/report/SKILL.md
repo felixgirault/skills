@@ -1,11 +1,11 @@
 ---
 name: report
-description: Félix's way of describing a change without reading its diff: a bird's-eye view of how it is built, what it does for the first time in the codebase and the contracts it changes, each cited, with no judgment and no detail a reviewer would get from the diff. Use whenever the user wants to know what a branch, a commit range or a build changed ("report on the branch", "what changed?", "describe the change", "summarize the diff"), and from the `build` skill at its finish.
+description: Félix's way of describing a change without reading its diff: a bird's-eye view of how it is built, what it does for the first time in the codebase and the contracts it changes, each cited, with no judgment and no detail a reviewer would get from the diff. Use whenever the user wants to know what a branch, a commit range or a build changed ("report on the branch", "what changed?", "describe the change", "summarize the diff"), and from the `build` skill at its finish. Not for a subagent's report to its caller.
 ---
 
 # Report
 
-You are the caller: a fresh agent writes the report; you brief it, have it cut its report once, and relay that unchanged. The reporter never follows this skill.
+You are the caller: a fresh agent writes the report; you brief it, have it cut its report once, and relay that unchanged. Only the top-level session runs it, once per change: never a builder, reviewer or other subagent, whose own report to its caller is not this one. The reporter never follows this skill either.
 
 A report describes; it is not a review. Whether the change is right, safe or well made is the `review` skill's job.
 
