@@ -18,8 +18,10 @@ Load the `coding-style` skill first: your commits and checks follow it.
 
 ## 2. Model
 
-- Each builder's `Agent` call sets `model` and `effort`: `sonnet` at `medium` for most steps, since the brief carries the decisions; at `high` when the step spans several modules or leaves the how open; `opus` at `medium` when a subtle mistake would still pass the tests (concurrency, a parser, caching, a data migration).
-- A builder that left its step unfinished or broke the tests is followed by one a rung up this ladder, `opus` at `high` at most; a lint fix keeps the step's level.
+- Each builder's `Agent` call sets `model` and `effort`: `sonnet` at `medium` for most steps, since the brief carries the decisions; at `high` when the step spans several modules or leaves the how open; `opus` at `medium` only when the step itself writes code where a subtle mistake would still pass the tests: concurrency, a parser, caching, a data migration.
+- Every other step starts on `sonnet`, however big or new the feature: a new type or module, UI, docs, tests, a split or move. Opus costs several times Sonnet per run, and a long run pays it on every call.
+- A fix, a review's findings among them, is picked like any other step, by the first rule above, unless the next rule moves it up.
+- A builder that left its step or fix unfinished, or broke the tests, is followed by one a rung up the ladder: `sonnet` at `medium`, `sonnet` at `high`, `opus` at `medium`, `opus` at `high`, the top. A lint fix keeps the step's level.
 
 ## 3. Waves
 
