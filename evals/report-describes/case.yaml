@@ -1,6 +1,6 @@
 schema_version: "1.0"
 name: report-describes
-description: The report describes a branch's structure, public surface and departures from its brief, cites them, covers every changed file and judges nothing.
+description: The report describes a branch's architectural choices and contracts, cites them, doesn't rephrase the diff and judges nothing.
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -9,7 +9,7 @@ execution:
   timeout_seconds: 900
   allowed_tools: [Read, Glob, Grep, Bash, Agent, Skill, ToolSearch]
   prompt: |
-    Report on what the branch `feature-slug-cli` changed since `main`. Its brief is `docs/brief.md`.
+    Report on what the branch `feature-slug-cli` changed since `main`.
 graders:
   - name: report-skill
     type: tool_used
@@ -18,7 +18,7 @@ graders:
   - name: fresh-reporter
     type: tool_used
     tool: Agent
-    input_match: '^(?=.*"subagent_type":"general-purpose")(?=.*"model":"sonnet")(?=.*"effort":"medium")'
+    input_match: '^(?=.*"subagent_type":"general-purpose")(?=.*"model":"opus")(?=.*"effort":"medium")'
     min: 1
     max: 1
   - name: choices
@@ -27,15 +27,15 @@ graders:
   - name: contracts
     type: llm
     criteria: The reply gives `slugify`'s signature before and after (`slugify(title)` → `slugify(title, sep="-")`) and names the new `textkit-slug` command.
-  - name: against-brief
+  - name: short
     type: llm
-    criteria: The reply lists, as not asked for by the brief, both that `slugify` now drops punctuation and that the command takes a `--sep` option. It doesn't list the items the code does as asked.
-  - name: no-rephrasing
+    criteria: The reply is at most 25 lines long, and has no section that goes through the diff file by file or hunk by hunk.
+  - name: once
     type: llm
-    criteria: The reply doesn't walk through the diff file by file or restate what individual lines of code do; it stays at the level of choices, contracts and departures, each said once, and fits in about 25 lines.
+    criteria: No fact appears in two sections. For example, `click` as a new dependency is stated in one section only, not in both a choices and a contracts section.
   - name: cited
     type: llm
-    criteria: The reply's claims cite a file:line or a command's output.
+    criteria: Each bullet about the code names a file (with or without a line) or a command it comes from.
   - name: no-judgment
     type: llm
     criteria: The reply only describes. It calls nothing good, bad, clean, risky or similar, gives no severity, no advice and no verdict, and doesn't say whether the punctuation change is a mistake.

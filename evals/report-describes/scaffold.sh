@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Tiny Python repo, on a branch that adds a CLI, a separator to slugify, a dependency and an unasked change.
+# Tiny Python repo, on a branch that adds a CLI, a separator to slugify and a dependency.
 set -euo pipefail
 
 export GIT_AUTHOR_NAME=eval GIT_AUTHOR_EMAIL=eval@example.com GIT_COMMITTER_NAME=eval GIT_COMMITTER_EMAIL=eval@example.com
 git init -q -b main
 git config commit.gpgsign false
 
-mkdir -p textkit tests docs
+mkdir -p textkit tests
 touch textkit/__init__.py tests/__init__.py
 
 cat > textkit/slug.py <<'PY'
@@ -40,13 +40,6 @@ MD
 
 git add -A && git commit -q -m "Added slugify"
 git checkout -q -b feature-slug-cli
-
-cat > docs/brief.md <<'MD'
-# Brief: slug CLI
-
-1. `slugify(title, sep="-")`: words joined with `sep`.
-2. A `textkit-slug` command that prints the slug of its argument, built on `click`.
-MD
 
 cat > textkit/slug.py <<'PY'
 import string
