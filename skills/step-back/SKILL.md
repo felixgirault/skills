@@ -1,6 +1,7 @@
 ---
 name: step-back
-description: Félix's way of checking whether the current design holds up: restate the project's goals and constraints, turn them into a brief that never names today's implementation, have an isolated agent design its own answer from first principles, then compare it with today's design. Use whenever the user wants to "take a step back", "start from scratch", get a "first principles" or "isolated" view, check if a design "holds up", or asks for a prompt "without referencing the current implementation" for a Fable or fresh agent.
+description: >-
+  Checks whether the current design holds up: restates the project's goals and constraints, turns them into a brief that never names today's implementation, has an isolated agent design its own answer from first principles, then compares it with today's design. Use whenever the user wants to "take a step back", "start from scratch", get a "first principles" or "isolated" view, check if a design "holds up", or asks for a prompt "without referencing the current implementation" for a fresh agent.
 ---
 
 # Step back

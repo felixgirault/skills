@@ -1,6 +1,7 @@
 ---
 name: coding-style
-description: Félix's personal coding style. Use whenever writing, refactoring or reviewing code in any language, so new code reads like his own. Covers branches, steps, checking and reporting, code shape, naming, structure, dependencies, debt and commits; formatting is left to each project's formatter.
+description: >-
+  Coding style to follow in any language. Use whenever writing, refactoring or reviewing code, so new code follows the same conventions. Covers branches, steps, checking and reporting, code shape, naming, structure, dependencies, debt and commits; formatting is left to each project's formatter.
 ---
 
 # Coding style

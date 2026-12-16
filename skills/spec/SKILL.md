@@ -1,6 +1,7 @@
 ---
 name: spec
-description: Keeps the project's spec up to date. Use whenever a change alters what the project does or how it behaves (new feature, fix, removed or changed behavior, new constraint), so the spec stays the source of truth for agents.
+description: >-
+  Keeps the project's spec up to date. Use whenever a change alters what the project does or how it behaves (new feature, fix, removed or changed behavior, new constraint), so the spec stays the source of truth for agents.
 ---
 
 # Spec

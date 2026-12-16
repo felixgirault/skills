@@ -1,6 +1,7 @@
 ---
 name: review
-description: Félix's way of getting a change or a decision reviewed by three reviewers at once (the built-in `code-review`, `ponytail-review`, and the project's own rules), their findings merged into one numbered list, then fixed. Use whenever a branch, a whole change or an ADR needs a full review ("review the branch", "full review", "review the ADR"), and from the `build`, `design` and `coding-style` skills.
+description: >-
+  Reviews a change or a decision with three reviewers at once (bugs, lean and load, and the project's own rules), merges their findings into one numbered list, then gets them fixed. Use whenever a branch, a whole change or an ADR needs a full review ("review the branch", "full review", "review the ADR"), and from the `build`, `design` and `coding-style` skills.
 ---
 
 # Review

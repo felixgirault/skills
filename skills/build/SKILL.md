@@ -1,6 +1,7 @@
 ---
 name: build
-description: Félix's way of getting a change built by builder subagents: their briefs, the model each runs on, waves of steps, commits, checks and the final review. Use whenever a change takes several steps or implements an ADR ("build the ADR", "implement the plan", a fix or refactor in several steps), and from the `feature` skill once its ADR is approved.
+description: >-
+  Builds a change with builder subagents: their briefs, the model each runs on, waves of steps, commits, checks and the final review. Use whenever a change takes several steps or implements an ADR ("build the ADR", "implement the plan", a fix or refactor in several steps), and from the `feature` skill once its ADR is approved.
 ---
 
 # Build
