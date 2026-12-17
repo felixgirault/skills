@@ -6,7 +6,7 @@ description: >-
 
 # Build
 
-You are the caller: builders write the code; you brief them, commit and check their work, and relay their reports. A builder never follows this skill. Keep your own context small: do not read builder-edited files yourself unless resolving a conflict, and delegate fixes rather than editing in-session.
+You are the caller: builders write the code; you brief them, commit and check their work, and relay their reports. A builder never follows this skill. Keep your own context small: do not read builder-edited files to re-check their work; the review does that.
 
 Load the `coding-style` skill first: your commits and checks follow it. Every test run you make adds the runner's quiet flag, if it has one, to the project's test command, so only failures print.
 
@@ -40,7 +40,7 @@ Set the model and reasoning on every builder call, where the harness allows it:
 - A wave of one step: its builder commits the step itself.
 - A wave of several steps: each brief says the step runs alongside others, and the builders leave building, testing, committing and docs to you. After the wave, write the doc changes they report and commit each step with its files and docs; a file two steps edited goes with the last of them you commit.
 - After every wave, run the type checker, the linter and the wave's tests in one command, once: the wave's tests, not the full suite, which runs at the finish.
-- What fails goes to a fresh builder, as a fix commit. When many tests or findings fail across independent modules, split them across parallel fix builders by module or test group. If a wave's checks still fail after its fixes, stop and report before starting the next. A failure no fix can solve (a wrong given test, a spec that contradicts itself) counts too: stop and report without starting the next wave. The reply that stops covers every step so far, why it stopped and what's left, even when a builder's report arrives after it.
+- What fails goes to a fresh builder, as a fix commit. When many tests or findings fail across independent modules, split them across a wave of fix builders by module or test group (section 3). If a wave's checks still fail after its fixes, stop and report before starting the next. A failure no fix can solve (a wrong given test, a spec that contradicts itself) counts too: stop and report without starting the next wave. The reply that stops covers every step so far, why it stopped and what's left, even when a builder's report arrives after it.
 - Relay each report: commits, decisions, departures, check results.
 
 ## 4. Finish
