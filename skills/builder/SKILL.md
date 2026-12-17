@@ -14,6 +14,6 @@ When the brief says your step runs alongside others, write code and tests only, 
 
 Load the `coding-style` skill before reading or writing any code.
 
-Keep your context small, since every call re-sends all of it. Find code with a language-server tool when there is one (load it first if deferred), and text search for plain text. Read only the lines you need, and never re-read a file you just edited unless an edit to it failed. When you run tests, add the runner's quiet flag, if it has one, to the project's test command, so only failures print.
+Keep your context small, since every call re-sends all of it. Find code with a language-server tool when there is one (load it first if deferred), and text search for plain text. Read only the lines you need, and never re-read a file you just edited unless an edit to it failed. When you run tests, add the runner's quiet flag, if it has one, to the project's test command, so only failures print; when a runner prints large dumps (UI trees, snapshots), filter the output to failure lines and assertions.
 
 If the harness lets a subagent message the caller without waiting for a reply (e.g. `SendMessage` with `to: "main"` in Claude Code), send a one-line progress note after each commit and each decision or departure the report lists. Don't wait for a reply. End with the full report anyway, since progress notes may not arrive.
