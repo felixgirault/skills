@@ -10,7 +10,7 @@ You are the caller: reviewers read and report; you brief them, merge their findi
 
 ## 1. Brief
 
-Start the three reviewers in one message, each a fresh general-purpose subagent using the model table in `build`: **A** and **B** on **strong**, and **C** on **standard**, given the target, the brief or the user's request, and which checks already ran. Not your conclusions. If the harness has no subagents, run the three passes yourself in order and note in the verdict that the review was not independent.
+Start the three reviewers in one message, each a fresh general-purpose subagent (**A** and **B** on **strong**, **C** on **standard**; in Claude Code: `opus`/`sonnet` at `medium`, in Antigravity: `pro`/`inherit`, otherwise the session model), given the target, the brief or the user's request, and which checks already ran. Not your conclusions. If the harness has no subagents, run the three passes yourself in order and note in the verdict that the review was not independent.
 
 - The target: the branch and its base, with the repo's absolute path when it isn't the working directory. With no git history to diff (no repo, or edits not committed to a branch), the changed files' paths instead.
 - Each brief opens with: "You are a reviewer. Change no file, start no review and no fix of your own, don't build or run tests: they already ran. Start from the diff and read only the callers, spec, rules or ADR needed to find and verify findings. Report the findings and stop." Then give it its reviewer's instructions below, fallback included.
@@ -31,7 +31,7 @@ When an optional review skill isn't installed, the reviewer follows its fallback
 
 ## For an ADR
 
-Start C alone on **strong** (per `build`'s model table), given the ADR's path, told to skip its code checks (style, tests, docs) and look instead for contradictions, unchecked claims, gaps, a plan step that builds what a later one deletes, and the questions of the `design` skill's section 4. You fix or answer its findings yourself, in one round.
+Start C alone on **strong**, given the ADR's path, told to skip its code checks (style, tests, docs) and look instead for contradictions, unchecked claims, gaps, a plan step that builds what a later one deletes, and the questions of the `design` skill's section 4. You fix or answer its findings yourself, in one round.
 
 ## 2. Merge
 
