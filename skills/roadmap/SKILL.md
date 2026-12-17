@@ -1,6 +1,7 @@
 ---
 name: roadmap
-description: Keeps the project's roadmap up to date: its goals, the queue pulled next and the ideas. Use whenever planning work, adding or dropping an idea, or finishing something the roadmap lists ("add X to the roadmap", "what's next?", "we're done with Y"), so the roadmap stays the list of what's planned.
+description: >-
+  Keeps the project's roadmap up to date: its goals, the queue pulled next and the ideas. Use whenever planning work, adding or dropping an idea, or finishing something the roadmap lists ("add X to the roadmap", "what's next?", "we're done with Y"), so the roadmap stays the list of what's planned.
 ---
 
 # Roadmap

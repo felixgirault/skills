@@ -1,6 +1,7 @@
 ---
 name: design
-description: Félix's way of working out a solution before any code: scoping, researching prior work, weighing options, challenging them, reviewing the decision and splitting the work. Use whenever a feature, redesign or problem needs thinking through ("new feature: X", "what would it take to…", "how would you go about…", "challenge the idea"), and from the `feature` skill before its ADR is approved.
+description: >-
+  Works out a solution before any code: scoping, researching prior work, weighing options, challenging them, reviewing the decision and splitting the work. Use whenever a feature, redesign or problem needs thinking through ("new feature: X", "what would it take to…", "how would you go about…", "challenge the idea"), and from the `feature` skill before its ADR is approved.
 ---
 
 # Design
