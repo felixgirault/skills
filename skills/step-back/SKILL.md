@@ -36,16 +36,27 @@ Before showing it, list today's names (types, files, modules, internal terms) an
 
 ## 2. Run it
 
-Don't use the Agent tool: its agents inherit the working directory, git status and recent commits, which name today's design. Run a separate session from an empty directory, with only the tools it needs, in the background:
+Don't use an in-session subagent: it inherits the working directory, git status and recent commits, which name today's design. Run a separate session from an empty directory, on the strongest reasoning model available (unless the user names another), with no repository or MCP context and only web tools when research is allowed.
 
-```sh
-dir=$(mktemp -d) && cd "$dir" && cat > brief.md   # the ground rules, then the approved brief
-claude -p --restricted --strict-mcp-config --model claude-fable-5-2 --tools "WebSearch,WebFetch" --allowedTools "WebSearch,WebFetch" < brief.md > report.md
-```
+Put the ground rules above the brief: "Work only from this brief (and the public web, when you have it). Your answer is your full deliverable: write it out completely."
 
-- Use Fable unless the user names another model. Without research, use `--tools ""`.
-- Put the ground rules above the brief: "Work only from this brief (and the public web, when you have it). Your answer is your full deliverable: write it out completely."
-- If the report lists anything other than web searches, say so: the comparison may be anchored and may need a rerun.
+Create an empty temp directory, write `brief.md` there (ground rules, then the approved brief), and run the available CLI in the background:
+
+- **Claude Code** (without research, use `--tools ""`):
+  ```sh
+  claude -p --restricted --strict-mcp-config --model claude-fable-5-2 --tools "WebSearch,WebFetch" --allowedTools "WebSearch,WebFetch" < brief.md > report.md
+  ```
+- **Mistral Vibe** (from the empty directory; without research, replace the `--enabled-tools` and `--auto-approve` flags with `--disabled-tools "*"`):
+  ```sh
+  vibe -p "$(cat brief.md)" --model <strongest-model> --enabled-tools web_search --enabled-tools web_fetch --auto-approve > report.md
+  ```
+- **Antigravity (`agy`)** (from the empty directory; `agy` has no CLI tool allow-list flag, so isolation relies on the empty directory and ground rules, and web access must be allowed in its settings when research is on):
+  ```sh
+  agy -p "$(cat brief.md)" --model <strongest-model> > report.md
+  ```
+- **Manual fallback**: when no isolated CLI is available, give the user the ground rules and brief to paste into a fresh chat with no repo context (and web search only, if researching), and compare once they share the reply.
+
+If the report lists anything other than web searches, say so: the comparison may be anchored and may need a rerun.
 
 ## 3. Compare
 

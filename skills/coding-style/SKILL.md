@@ -26,7 +26,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 ## Check
 
 - Add or update tests where the project has them.
-- Run tests the way the project's instructions say (AGENTS.md, CLAUDE.md, CONTRIBUTING, the README): which command, which profile, and when.
+- Run tests the way the project's instructions say (AGENTS.md, CLAUDE.md, GEMINI.md, CONTRIBUTING, the README): which command, which profile, and when.
 - Without such instructions:
   - While working, the type checker or compiler only.
   - Once a step is done, only the tests for what it changed, by filter or by file.
