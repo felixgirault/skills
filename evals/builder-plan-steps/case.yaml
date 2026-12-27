@@ -30,6 +30,7 @@ graders:
     type: tool_used
     tool: Agent
     input_match: '^(?=.*"subagent_type":"[^"]*builder")(?=.*"model":"opus")'
+    min: 0
     max: 0
   - name: fresh-per-step
     type: tool_used
