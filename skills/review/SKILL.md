@@ -12,14 +12,15 @@ You are the caller: reviewers read and report; you brief them, merge their findi
 
 For a change you built, once it is committed and before its last full test run, so the tests and the review cover the code as it will merge. Not for an ADR, nor a review run by hand.
 
-- Fetch, then rebase onto the target, the branch it will merge into: the remote's `main`, or while its parent branch is unmerged, the parent's most recent copy, local or remote. If the fetch fails, use the last known copy and say so.
+- Fetch, then rebase onto the target, the branch it will merge into: the one it was created from, or once a parent `feature-*` or `fix-*` branch is merged, that parent's own target. Take the remote's copy, unless there is none or a parent's local copy is newer. If the fetch fails, use the last known copy and say so.
 - If the parent was rebased or squash-merged since, replay only the branch's own commits: `git rebase --onto <target> <last parent commit in the branch>`.
-- Lose no work. Before, bring in any commit the branch's remote copy has and the local one lacks, older versions of its own commits aside. After, compare with the branch as it was (`git range-diff`): every change is still there, or already in the target.
+- Lose no work. Before, bring in any commit the branch's remote copy has and the local branch never had (`git reflog`). After, compare the branch's whole diff with the one it had (`git diff <old base> <old tip>` against `git diff <target> HEAD`), since a rebase drops edits made in a merge commit: every change is still there, or already in the target.
 - If the two sides of a conflict contradict each other, abort and ask the user.
 - Renumber an ADR or a migration whose number the target took meanwhile.
 - The target is the review's base, even when there was nothing to rebase.
-- Report the rebase, the commits' new hashes and, if the branch was already pushed, that its next push needs `--force-with-lease`.
-- Skip the rebase, and say so, when the user asked to leave the change uncommitted.
+- Once per change: don't rebase again after the review's fixes.
+- Report the rebase, the commits brought in from the remote copy, the conflicts you resolved, the commits' new hashes and, if the branch was already pushed, that its next push needs `--force-with-lease`.
+- Skip the rebase, and say so, without a git repository or when the user asked to leave the change uncommitted.
 
 ## 1. Brief
 
