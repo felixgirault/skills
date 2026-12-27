@@ -45,6 +45,7 @@ Set the model and reasoning on every builder call, where the harness allows it:
 
 ## 4. Finish
 
-- After the last wave, run the full suite and the type checker once.
-- Then load the `review` skill and follow it on the whole diff. Your own read of the code never stands in for it, however small the change. After its last fix round, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
+- After the last wave, rebase the branch onto its target, as `coding-style`'s Branches says. Never start the review on a branch behind its target.
+- Then run the full suite and the type checker once.
+- Then load the `review` skill and follow it on the whole diff, from the ref you rebased onto. Your own read of the code never stands in for it, however small the change. After its last fix round, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
 - Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.

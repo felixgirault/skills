@@ -15,6 +15,17 @@ Formatting is the project formatter's job; never hand-tune layout.
 - Make a small, contained change yourself, following the rules below.
 - Never push or open a pull request unless asked.
 
+### Rebase before the review
+
+Unless you are a subagent, once every step is committed and before the last full test run and the `review` skill, so both cover the code as it will merge:
+
+- Fetch, then rebase the branch onto its target: the branch it will merge into, `main` unless it was created from another. Use the remote's copy (`origin/main`) when there is one, since the local one may be stale. Skip it when there is no git repository, or the branch already contains the target.
+- If someone else has commits on the branch, merge the target into it instead.
+- Resolve conflicts keeping what both sides meant. When they contradict each other, abort the rebase, stop and ask the user, before any review.
+- Fix what clashes without a conflict: an ADR or migration number the target took meanwhile.
+- The ref you rebased onto (or merged) is the review's base. Report the rebase, the conflicts you resolved, the commits' new hashes, and, if the branch was already pushed, that its next push needs `--force-with-lease`.
+- Once per change: don't rebase again after the review's fixes.
+
 ## Steps
 
 - Small steps, each leaving the project working.
@@ -36,7 +47,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 - One build or test command at a time. Two at once fight over the build lock and the CPU.
 - Run the linter and fix what breaks.
 - Reread the whole diff and remove anything the change doesn't need.
-- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change that adds or alters logic (a branch, a loop, a parser, a data write), follow the `review` skill. A typo, a rename or a doc edit needs none.
+- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change that adds or alters logic (a branch, a loop, a parser, a data write), rebase (Branches above), then follow the `review` skill. A typo, a rename or a doc edit needs none.
 
 ## Debt
 
