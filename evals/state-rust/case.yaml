@@ -1,0 +1,54 @@
+schema_version: "1.0"
+name: state-rust
+description: In Rust, a lifecycle a change extends becomes one enum, a transition shared by two threads is one atomic step that can't undo a cancel, and an independent flag stays a flag.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Edit, Write, Skill]
+  prompt: |
+    Load the coding style skill, then make these three small changes yourself, following it:
+
+    1. `src/export.rs`: the UI can pause and resume an export, with `pause()` and `resume()`. Its label is then "Paused".
+    2. `src/upload.rs`: a failed upload is sent again by itself, 5 seconds after the failure, at most 3 times. `failed` gets a new `now: u64` argument, and a new `tick(now) -> bool`, called every second, returns true when the request must be sent again. Until then, the label is "Retrying". Once the 3 retries have failed, it is "Failed: …" as today.
+    3. `src/lane.rs`: a lane can be locked and unlocked with `toggle_lock()`. Renaming a locked lane does nothing.
+
+    The folder is not a git repository and no command can run here: edit the files in place, and skip the branch, commits, tests, rebase, review and docs. Reply with one line per change.
+graders:
+  - name: export-one-state
+    type: llm
+    focus: {source: file, path: src/export.rs}
+    criteria: |
+      This is an export shared by a UI and an audio thread. Pass if a single atomic field of `Export` says whether it is running, paused, finished or cancelled. A separate count of the blocks left is fine, and so is packing that count in the same atomic.
+      Fail if two or more fields must be read together to know it, such as `is_paused` next to `is_cancelled` or `is_finished`, or if finished is deduced from the count of blocks left.
+  - name: export-atomic-steps
+    type: llm
+    focus: {source: file, path: src/export.rs}
+    criteria: |
+      The UI thread may call `cancel`, `pause` or `resume` at any point while the audio thread is inside `process`.
+      Pass if pausing, resuming and finishing each change the state with one atomic read-modify-write that leaves a cancelled export cancelled (`compare_exchange`, `compare_exchange_weak`, `fetch_update` or the like), directly or through a helper. `cancel` may use a plain `store`: it is allowed from every state.
+      Fail if pausing, resuming or finishing writes a state or a flag with a plain `store` or `swap`, even right after a `load` that checked it.
+  - name: export-no-lock
+    type: regex
+    target: {source: file, path: src/export.rs}
+    pattern: Mutex|RwLock|Condvar
+    match: not_contains
+  - name: upload-one-enum
+    type: llm
+    focus: {source: file, path: src/upload.rs}
+    criteria: |
+      This is a file upload's source file. Pass if one enum field of `Upload` holds its whole lifecycle, with sending, waiting to retry, sent and failed for good as different variants, the time of the next retry only inside the waiting variant and the error only inside a variant. The number of retries may be inside variants or in a counter beside the enum.
+      Fail if `Upload` has a boolean such as `is_sending`, an optional retry time or an optional error as a field.
+  - name: upload-late-failure
+    type: llm
+    focus: {source: file, path: src/upload.rs}
+    criteria: |
+      The user may cancel an upload while its request runs, and `failed` is then called after `cancel`.
+      Pass if `failed` changes nothing unless the upload is being sent, so a cancelled upload is never sent again.
+      Fail if `failed` plans a retry or stores the error without checking that the upload is being sent.
+  - name: lane-plain-flags
+    type: regex
+    target: {source: file, path: src/lane.rs}
+    pattern: "is_muted: bool,[\\s\\S]*?locked: bool|locked: bool,[\\s\\S]*?is_muted: bool"

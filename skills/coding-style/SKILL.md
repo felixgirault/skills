@@ -1,7 +1,7 @@
 ---
 name: coding-style
 description: >-
-  Coding style to follow in any language. Use whenever writing, refactoring or reviewing code, so new code follows the same conventions. Covers branches, steps, checking and reporting, code shape, naming, structure, dependencies, debt and commits; formatting is left to each project's formatter.
+  Coding style to follow in any language. Use whenever writing, refactoring or reviewing code, so new code follows the same conventions. Covers branches, steps, checking and reporting, code shape, state, naming, structure, dependencies, debt and commits; formatting is left to each project's formatter.
 ---
 
 # Coding style
@@ -70,11 +70,25 @@ End with:
 
 ## Code shape
 
-- Illegal states unrepresentable: whatever the compiler can catch, it catches, and tests come after, for what types can't say (behavior over time, output, prose). A rule is held by the code, not by a check someone must remember: a type, one enum (a string-literal union in TS) in place of flags that must agree, an exhaustive match with no wildcard, a field with no default, or a private field behind its one writer.
+- Illegal states unrepresentable: whatever the compiler can catch, it catches, and tests come after, for what types can't say (behavior over time, output, prose). A rule is held by the code, not by a check someone must remember: a type, one enum in place of flags that must agree (State below), an exhaustive match with no wildcard, a field with no default, or a private field behind its one writer.
 - Tiny single-purpose functions that compose. If the body is a single expression, return it directly.
 - Braces on every `if`, even one-liners, where the language has braces.
 - A blank line between logical steps inside a function, and before the final `return`.
 - Classes only for real encapsulated state (stores, indexes); plain data and functions otherwise.
+
+## State
+
+Only for runtime state your change adds or extends, even where the repo uses flags. Leave other state as it is.
+
+- Before adding a flag, an optional or a sentinel (`NaN`, `0`, `-1`) beside related state, name every state, in-between ones too. If some combination means nothing, fold that group, and no other, into one enum or tagged union (or the language's closest form), each state's data inside its variant.
+  ```
+  before: connected: bool, socket: socket or none, retryAt: number or 0
+  after:  Offline { retryAt } | Connecting | Online { socket }
+  ```
+  `Connecting` was missing, so a second click could open a second connection.
+- After any wait (async call, callback, timer), write only if what asked is still current: that same instance and its latest request, not just one like it.
+- Change state shared between threads in one atomic step that checks the state it leaves, never in several stores: a late "done" must not overwrite a cancel. Never add a lock to a thread that must not block.
+- Doesn't apply to settings, view or serialised data, one-step event results, independent flags, or lock-free code with its own model test.
 
 ## Naming
 
