@@ -45,6 +45,6 @@ Set the model and reasoning on every builder call, where the harness allows it:
 
 ## 4. Finish
 
-- After the last wave, follow the `rebase` skill, then run the full suite and the type checker once. Handle what fails as in section 3, and start no review until it passes. A check that fails on the target too isn't the change's: log it as debt and go on.
+- After the last wave, follow the `rebase` skill, then run the full suite and the type checker once. Handle what fails as in section 3, and start no review until it passes. A failure the target has too isn't the change's: log it as debt and go on.
 - Then load the `review` skill and follow it on the whole diff. Your own read of the code never stands in for it, however small the change. If anything was fixed since the full run, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
 - Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.

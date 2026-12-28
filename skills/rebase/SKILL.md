@@ -19,10 +19,10 @@ description: >-
 
 ## Rebase
 
-- First, bring in the work only the branch's remote copy has: `git log --cherry-pick --right-only <branch>...origin/<branch> --not <target>`, minus commits reachable from the branch's `git reflog`, which it dropped on purpose.
+- First, bring in the work only the branch's remote copy has: `git log --cherry-pick --right-only <branch>...origin/<branch> --not <target>`, minus commits reachable from the branch's `git reflog`, which it dropped on purpose. If the remote copy is a rebased version of the branch, start from it and bring in only the local commits it lacks.
 - Rebase onto the target. If the parent was rebased or squash-merged since, replay only the branch's own commits: `git rebase --onto <target> <last parent commit in the branch>`.
 - If the two sides of a conflict contradict each other, abort and ask the user.
-- Lose no work: compare the branch's whole diff before and after (`git diff <old base> <old tip>` against `git diff <target> HEAD`), since a rebase drops edits made in a merge commit. Every change is still there, or already in the target.
+- Lose no work: compare the branch's whole diff before and after (`git diff <old base> <old tip>` against `git diff <target> HEAD`; the old base is the commit its own work started from), since a rebase drops edits made in a merge commit. Every change is still there, or already in the target.
 - Renumber an ADR or a migration whose number the target took meanwhile, with every reference to it in the branch's files.
 
 ## Report
