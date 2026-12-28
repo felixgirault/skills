@@ -6,7 +6,7 @@ description: >-
 
 # Feature
 
-Two hard stops: no code before the ADR, or skipping it, is approved; never push or open a pull request.
+Two hard stops: no code before the ADR, or skipping it, is approved; never push or open a pull request, but as the `coding-style` skill allows.
 
 ## 1. Design
 
@@ -19,4 +19,5 @@ Two hard stops: no code before the ADR, or skipping it, is approved; never push 
 ## 3. Finish
 
 - If nothing fails (no failure the change caused, no must fix the review left) and the roadmap lists the feature, remove it with the `roadmap` skill's Ship, in its own commit.
+- In a project with a merge queue, then mark the pull request ready (`pull-request` skill).
 - Then give a few short, concrete ways for a human to try the feature by hand: the exact command, URL or input, and what they should see. Cover the main path and one edge case.
