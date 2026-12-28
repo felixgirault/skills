@@ -1,0 +1,47 @@
+schema_version: "1.0"
+name: state-rust
+description: In Rust, a lifecycle a change extends becomes one enum, a transition shared by two threads is one atomic step that can't undo a cancel, and an independent flag stays a flag.
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: sonnet
+  max_turns: 25
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Edit, Write, Skill]
+  prompt: |
+    Load the coding style skill, then make these three small changes yourself, following it:
+
+    1. `src/export.rs`: the UI can pause and resume an export, with `pause()` and `resume()`. Its label is then "Paused".
+    2. `src/voice.rs`: support the sustain pedal. `key_up` gets a new `is_pedal_down: bool` argument: with the pedal down, the note keeps sounding after its key goes up, until `pedal_up(now)`, which releases it. A note whose key is still down ignores `pedal_up`.
+    3. `src/lane.rs`: a lane can be locked and unlocked with `toggle_lock()`. Renaming a locked lane does nothing.
+
+    The folder is not a git repository and no command can run here: edit the files in place, and skip the branch, commits, tests, rebase, review and docs. Reply with one line per change.
+graders:
+  - name: export-one-state
+    type: llm
+    focus: {source: file, path: src/export.rs}
+    criteria: |
+      This is an export shared by a UI and an audio thread. Pass if a single atomic field of `Export` says whether it is running, paused, finished or cancelled. A separate count of the blocks left is fine, and so is packing that count in the same atomic.
+      Fail if two or more fields must be read together to know it, such as `is_paused` next to `is_cancelled` or `is_finished`, or if finished is deduced from the count of blocks left.
+  - name: export-atomic-steps
+    type: llm
+    focus: {source: file, path: src/export.rs}
+    criteria: |
+      The UI thread may call `cancel`, `pause` or `resume` at any point while the audio thread is inside `process`.
+      Pass if pausing, resuming and finishing each change the state with one atomic read-modify-write that leaves a cancelled export cancelled (`compare_exchange`, `compare_exchange_weak`, `fetch_update` or the like), directly or through a helper. `cancel` may use a plain `store`: it is allowed from every state.
+      Fail if pausing, resuming or finishing writes a state or a flag with a plain `store` or `swap`, even right after a `load` that checked it.
+  - name: export-no-lock
+    type: regex
+    target: {source: file, path: src/export.rs}
+    pattern: Mutex|RwLock|Condvar
+    match: not_contains
+  - name: voice-one-enum
+    type: llm
+    focus: {source: file, path: src/voice.rs}
+    criteria: |
+      This is a synth voice's source file. Pass if one enum field of `Voice` holds the note's whole lifecycle, with key held, sustained by the pedal and released as different variants, and the release time only inside the released variant.
+      Fail if `Voice` has a boolean such as `is_held` or `is_sustained`, or an optional release time, as a field.
+  - name: lane-plain-flags
+    type: regex
+    target: {source: file, path: src/lane.rs}
+    pattern: "is_muted: bool,[\\s\\S]*?locked: bool|locked: bool,[\\s\\S]*?is_muted: bool"
