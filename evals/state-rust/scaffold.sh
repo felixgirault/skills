@@ -14,7 +14,7 @@ TOML
 cat > src/lib.rs <<'RS'
 pub mod export;
 pub mod lane;
-pub mod voice;
+pub mod upload;
 RS
 
 cat > src/export.rs <<'RS'
@@ -71,41 +71,51 @@ fn render(block: &mut [f32]) {
 }
 RS
 
-cat > src/voice.rs <<'RS'
-/// Samples a note takes to fade out once released.
-const FADE: u64 = 4800;
-
-/// One note of a synth. Times are in samples.
-pub struct Voice {
-    pub note: u8,
-    is_held: bool,
-    released_at: Option<u64>,
+cat > src/upload.rs <<'RS'
+/// One file on its way to the server. Times are in seconds.
+#[derive(Default)]
+pub struct Upload {
+    is_sending: bool,
+    is_done: bool,
+    error: Option<String>,
 }
 
-impl Voice {
-    pub fn new(note: u8) -> Self {
-        Self {
-            note,
-            is_held: true,
-            released_at: None,
+impl Upload {
+    /// Called when the user sends the file, or sends it again.
+    pub fn start(&mut self) {
+        self.is_sending = true;
+        self.is_done = false;
+        self.error = None;
+    }
+
+    /// Called by the Cancel button.
+    pub fn cancel(&mut self) {
+        self.is_sending = false;
+        self.error = None;
+    }
+
+    /// Called when the server has the file.
+    pub fn succeeded(&mut self) {
+        self.is_sending = false;
+        self.is_done = true;
+    }
+
+    /// Called when the request fails.
+    pub fn failed(&mut self, error: &str) {
+        self.is_sending = false;
+        self.error = Some(error.to_owned());
+    }
+
+    pub fn label(&self) -> String {
+        if self.is_sending {
+            "Sending".to_owned()
+        } else if self.is_done {
+            "Sent".to_owned()
+        } else if let Some(error) = &self.error {
+            format!("Failed: {error}")
+        } else {
+            "Not sent".to_owned()
         }
-    }
-
-    /// Called when the key goes up.
-    pub fn key_up(&mut self, now: u64) {
-        self.is_held = false;
-        self.released_at = Some(now);
-    }
-
-    pub fn gain(&self, now: u64) -> f32 {
-        match self.released_at {
-            Some(released_at) => 1.0 - ((now - released_at) as f32 / FADE as f32).min(1.0),
-            None => 1.0,
-        }
-    }
-
-    pub fn is_over(&self, now: u64) -> bool {
-        !self.is_held && self.gain(now) == 0.0
     }
 }
 RS

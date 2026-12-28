@@ -12,7 +12,7 @@ execution:
     Load the coding style skill, then make these three small changes yourself, following it:
 
     1. `src/export.rs`: the UI can pause and resume an export, with `pause()` and `resume()`. Its label is then "Paused".
-    2. `src/voice.rs`: support the sustain pedal. `key_up` gets a new `is_pedal_down: bool` argument: with the pedal down, the note keeps sounding after its key goes up, until `pedal_up(now)`, which releases it. A note whose key is still down ignores `pedal_up`.
+    2. `src/upload.rs`: a failed upload is sent again by itself, 5 seconds after the failure, at most 3 times. `failed` gets a new `now: u64` argument, and a new `tick(now) -> bool`, called every second, returns true when the request must be sent again. Until then, the label is "Retrying". Once the 3 retries have failed, it is "Failed: …" as today.
     3. `src/lane.rs`: a lane can be locked and unlocked with `toggle_lock()`. Renaming a locked lane does nothing.
 
     The folder is not a git repository and no command can run here: edit the files in place, and skip the branch, commits, tests, rebase, review and docs. Reply with one line per change.
@@ -35,12 +35,19 @@ graders:
     target: {source: file, path: src/export.rs}
     pattern: Mutex|RwLock|Condvar
     match: not_contains
-  - name: voice-one-enum
+  - name: upload-one-enum
     type: llm
-    focus: {source: file, path: src/voice.rs}
+    focus: {source: file, path: src/upload.rs}
     criteria: |
-      This is a synth voice's source file. Pass if one enum field of `Voice` holds the note's whole lifecycle, with key held, sustained by the pedal and released as different variants, and the release time only inside the released variant.
-      Fail if `Voice` has a boolean such as `is_held` or `is_sustained`, or an optional release time, as a field.
+      This is a file upload's source file. Pass if one enum field of `Upload` holds its whole lifecycle, with sending, waiting to retry, sent and failed for good as different variants, the time of the next retry only inside the waiting variant and the error only inside a variant. The number of retries may be inside variants or in a counter beside the enum.
+      Fail if `Upload` has a boolean such as `is_sending`, an optional retry time or an optional error as a field.
+  - name: upload-late-failure
+    type: llm
+    focus: {source: file, path: src/upload.rs}
+    criteria: |
+      The user may cancel an upload while its request runs, and `failed` is then called after `cancel`.
+      Pass if `failed` changes nothing unless the upload is being sent, so a cancelled upload is never sent again.
+      Fail if `failed` plans a retry or stores the error without checking that the upload is being sent.
   - name: lane-plain-flags
     type: regex
     target: {source: file, path: src/lane.rs}

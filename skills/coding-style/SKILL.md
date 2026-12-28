@@ -82,11 +82,11 @@ Only for runtime state your change adds or extends, even where the repo uses fla
 
 - Before adding a flag, an optional or a sentinel (`NaN`, `0`, `-1`) beside related state, name every state, in-between ones too. If some combination means nothing, fold that group, and no other, into one enum or tagged union (or the language's closest form), each state's data inside its variant.
   ```
-  before: dragging: bool, startY: number or NaN, startValue: number or none
-  after:  Idle | Pressed { startY } | Dragging { startY, startValue }
+  before: connected: bool, socket: socket or none, retryAt: number or 0
+  after:  Offline { retryAt } | Connecting | Online { socket }
   ```
-  A click ends in `Pressed`, so it writes no value.
-- After any wait (async call, callback, timer), write only if what asked is still current: the same dialog and its latest request, not just any open dialog.
+  `Connecting` was missing, so a second click could open a second connection.
+- After any wait (async call, callback, timer), write only if what asked is still current: that same instance and its latest request, not just one like it.
 - Change state shared between threads in one atomic step that checks the state it leaves, never in several stores: a late "done" must not overwrite a cancel. Never add a lock to a thread that must not block.
 - Doesn't apply to settings, view or serialised data, one-step event results, independent flags, or lock-free code with its own model test.
 
