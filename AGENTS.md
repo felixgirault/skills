@@ -20,4 +20,4 @@
 ## README and evals
 
 - Keep `README.md` generic first (`npx skills`), with harness-specific install sections marked as alternatives so users don't double-install.
-- `evals/` are Claude Code regression tests (`claude plugin eval`, run from WSL). Run only the affected case (`--case <name> --ablation none`) when changing behavior an eval covers, and never leak Claude-only requirements back into `skills/`.
+- `evals/` are Claude Code regression tests (`claude plugin eval`, run from WSL). Run only the affected case (`--case <name> --ablation none`) when changing behavior an eval covers, and never leak Claude-only requirements back into `skills/`. Run the `queue-*` cases with `--judge-model sonnet`: the default judge fails right answers.
