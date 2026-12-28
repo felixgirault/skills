@@ -1,7 +1,7 @@
 ---
 name: coding-style
 description: >-
-  Coding style to follow in any language. Use whenever writing, refactoring or reviewing code, so new code follows the same conventions. Covers branches, steps, checking and reporting, code shape, naming, structure, dependencies, debt and commits; formatting is left to each project's formatter.
+  Coding style to follow in any language. Use whenever writing, refactoring or reviewing code, so new code follows the same conventions. Covers branches, steps, checking and reporting, code shape, state, naming, structure, dependencies, debt and commits; formatting is left to each project's formatter.
 ---
 
 # Coding style
@@ -70,11 +70,25 @@ End with:
 
 ## Code shape
 
-- Illegal states unrepresentable: whatever the compiler can catch, it catches, and tests come after, for what types can't say (behavior over time, output, prose). A rule is held by the code, not by a check someone must remember: a type, one enum (a string-literal union in TS) in place of flags that must agree, an exhaustive match with no wildcard, a field with no default, or a private field behind its one writer.
+- Illegal states unrepresentable: whatever the compiler can catch, it catches, and tests come after, for what types can't say (behavior over time, output, prose). A rule is held by the code, not by a check someone must remember: a type, one enum in place of flags that must agree (State below), an exhaustive match with no wildcard, a field with no default, or a private field behind its one writer.
 - Tiny single-purpose functions that compose. If the body is a single expression, return it directly.
 - Braces on every `if`, even one-liners, where the language has braces.
 - A blank line between logical steps inside a function, and before the final `return`.
 - Classes only for real encapsulated state (stores, indexes); plain data and functions otherwise.
+
+## State
+
+For state that changes at runtime, when your change adds it or adds to it. Never a reason to refactor state the change leaves alone.
+
+- Before adding a bool, an optional or a sentinel (`NaN`, `0`, `-1`) beside another one, name every state, the in-between ones too. If any combination means nothing, use one enum or tagged union, each state's data inside its variant.
+  ```
+  before: dragging: bool, startY: number or NaN, startValue: number or none
+  after:  Idle | Pressed { startY } | Dragging { startY, startValue }
+  ```
+  "Pressed, not moved yet" now has a name, so a click can't write a value.
+- After an await, or any wait, check that what you asked for is still current (that same dialog, not just any open one) before writing to it.
+- Change state shared between threads in one atomic step that also checks the state it leaves (a compare-and-swap, or one lock around the read and the write), never in several stores. Otherwise a late "done" overwrites a cancel.
+- Leave alone: settings, view or serialised data, one-step event results, truly independent flags, and lock-free code with its own model test.
 
 ## Naming
 
