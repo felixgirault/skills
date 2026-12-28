@@ -14,11 +14,11 @@ Hard stop: no code before the ADR, or skipping it, is approved.
 
 ## 2. Build
 
-- Build the ADR's plan with the `build` skill. In a project with a merge queue, its pull request stays a draft until 3.
+- Build the ADR's plan with the `build` skill.
 
 ## 3. Finish
 
 - If nothing fails (no failure the change caused, no must fix the review left):
   - If the roadmap lists the feature, remove it with the `roadmap` skill's Ship, in its own commit.
-  - In a project with a merge queue, then mark the pull request ready (`pull-request` skill).
+  - In a project with a merge queue, only then mark the pull request ready (`pull-request` skill).
 - Then give a few short, concrete ways for a human to try the feature by hand: the exact command, URL or input, and what they should see. Cover the main path and one edge case.

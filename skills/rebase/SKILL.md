@@ -7,7 +7,7 @@ description: >-
 # Rebase
 
 - Before a change's review: rebase once it is committed and before its last full test run, so both cover the code as it will merge. Don't rebase again after the review's fixes.
-- In a project with a merge queue (`pull-request` skill), don't rebase before a review: the `land` skill does it once, as the change lands. One it sent back is rebased first.
+- In a project with a merge queue, not before a review: only when the `land` or `pull-request` skill says so.
 - When the user asks for a rebase: do it whatever ran before, then run the full suite and report. It starts no review.
 - Without a git repository, or when the user asked to leave the change uncommitted: skip it, and say so.
 
@@ -24,8 +24,8 @@ description: >-
 - If the two sides of a conflict contradict each other and nothing settles it already, abort and ask the user.
 - A conflict in a file written by a tool (generated code, a lock file, a doc written from the code): take the target's side, then write it again with the project's command. Never merge it by hand.
 - A conflict in a list of separate entries (the debt doc, a changelog): keep the entries each side added, and drop those either side removed.
-- Lose no work: compare the branch's whole diff before and after (`git diff <old base> <old tip>` against `git diff <target> HEAD`; the old base is the commit its own work started from), since a rebase drops edits made in a merge commit. Pipe both to `git patch-id --verbatim` first: the same id means nothing was lost. Otherwise read them: every change is still there, or already in the target.
-- Renumber an ADR or a migration whose number the target took meanwhile, with every reference to it in the branch's files and in its commit messages, which would point at the other one.
+- Lose no work: compare the branch's whole diff before and after (`git diff <old base> <old tip>` against `git diff <target> HEAD`; the old base is the commit its own work started from), since a rebase drops edits made in a merge commit. Compare their added and removed lines, sorted, then read what differs: every change is still there, or already in the target.
+- Renumber an ADR or a migration whose number the target took meanwhile, with every reference to it in the branch's files and commit messages.
 
 ## Report
 

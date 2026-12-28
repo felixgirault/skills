@@ -6,15 +6,15 @@ description: >-
 
 # Pull request
 
-A project has a merge queue when its agent instructions say so ("Changes land through a merge queue"). There, one session lands every ready pull request (`land` skill), and everyone else stops at a ready one: never rebase onto the target or merge it in (but to rebase one sent back, below), never land, never push to the target.
+A project has a merge queue when its agent instructions say so ("Changes land through a merge queue"). There, one session lands every ready pull request (`land` skill), and everyone else stops at a ready one: never land, never push to the target, never merge it in or, unless yours was sent back, rebase onto it.
 
-Without a merge queue, open or change a pull request only when the user asks, and as they ask: only Describe applies, and Sent back when your brief names it.
+Without one, open or change a pull request only when the user asks, and as they ask: only Describe applies.
 
 ## Open
 
 - Push the branch and open the pull request as a draft, onto the target, once the branch has its first commit. Push again after each step or wave.
 - One concern each: what would be reverted together. Split what isn't, unless the user asked for it together.
-- Don't stack: work that needs another pull request waits for it to land, then starts from the target. If it can't wait, start from the other's branch, open it onto the target all the same, and put `Depends on #12` on a line of its own, with the last commit you took from that branch below it.
+- Work that needs another pull request waits for it to land. If it can't wait, start from the other's branch, open it onto the target all the same, and put `Depends on #12` on a line of its own.
 
 ## Describe
 
@@ -43,5 +43,3 @@ A draft labelled `needs-work` came back from the queue. It is for a fresh agent,
 - Then rebase with the `rebase` skill, resolving by that decision, and make the changes it takes.
 - Run the checks asked of an author and follow the `review` skill on the whole branch, even as a subagent.
 - Update the description, push, take `needs-work` off and mark it ready.
-
-Create a missing label.
