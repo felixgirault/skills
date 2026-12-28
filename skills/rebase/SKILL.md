@@ -25,7 +25,7 @@ description: >-
 - A conflict in a file written by a tool (generated code, a lock file, a doc written from the code): take the target's side, then write it again with the project's command. Never merge it by hand.
 - A conflict in a list of separate entries (the debt doc, a changelog): keep the entries each side added, and drop those either side removed.
 - Lose no work: compare the branch's whole diff before and after (`git diff <old base> <old tip>` against `git diff <target> HEAD`; the old base is the commit its own work started from), since a rebase drops edits made in a merge commit. Pipe both to `git patch-id --verbatim` first: the same id means nothing was lost. Otherwise read them: every change is still there, or already in the target.
-- Renumber an ADR or a migration whose number the target took meanwhile, with every reference to it in the branch's files.
+- Renumber an ADR or a migration whose number the target took meanwhile, with every reference to it in the branch's files and in its commit messages, which would point at the other one.
 
 ## Report
 
