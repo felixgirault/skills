@@ -40,11 +40,11 @@ Set the model and reasoning on every builder call, where the harness allows it:
 - A wave of one step: its builder commits the step itself.
 - A wave of several steps: each brief says the step runs alongside others, and the builders leave building, testing, committing and docs to you. After the wave, write the doc changes they report and commit each step with its files and docs; a file two steps edited goes with the last of them you commit.
 - After every wave, run the type checker, the linter and the wave's tests in one command, once: the wave's tests, not the full suite, which runs at the finish.
-- What fails goes to a fresh builder, as a fix commit. When many tests or findings fail across independent modules, split them across a wave of fix builders by module or test group (section 3); each fix builder moves up on its own. If the step wave's checks still fail after its fixes, stop and report before starting the next. A failure no fix can solve (a wrong given test, a spec that contradicts itself) counts too: stop and report without starting the next wave. The reply that stops covers every step so far, why it stopped and what's left, even when a builder's report arrives after it.
+- What fails goes to a fresh builder, as a fix commit. When many tests or findings fail across independent modules, split them across a wave of fix builders by module or test group; each fix builder moves up on its own. If the step wave's checks still fail after its fixes, stop and report before starting the next. A failure no fix can solve (a wrong given test, a spec that contradicts itself) counts too: stop and report without starting the next wave. The reply that stops covers every step so far, why it stopped and what's left, even when a builder's report arrives after it.
 - Relay each report: commits, decisions, departures, check results.
 
 ## 4. Finish
 
-- After the last wave, run the full suite and the type checker once.
-- Then load the `review` skill and follow it on the whole diff. Your own read of the code never stands in for it, however small the change. After its last fix round, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
+- After the last wave, follow the `rebase` skill, then run the full suite and the type checker once. Handle what fails as in section 3, and start no review until it passes. A failure the target has too isn't the change's: log it as debt and go on.
+- Then load the `review` skill and follow it on the whole diff. Your own read of the code never stands in for it, however small the change. If anything was fixed since the full run, run the full suite and the type checker once more. A must fix the review leaves fails the build, like a failing check.
 - Report what failed and what the review found. The final reply covers the whole build (each step, the suite result, the review and its fixes), even when a fix came last.

@@ -13,6 +13,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 - Every code change goes on its branch (`feature-*` or `fix-*`, created from an up-to-date `main` if you are on it). A change to behavior updates the spec in the same commit (`spec` skill).
 - Unless you are the builder, load the `build` skill for a change that takes several steps or implements an ADR.
 - Make a small, contained change yourself, following the rules below.
+- A branch has one owner. Anyone else adds work on a child branch created from it.
 - Never push or open a pull request unless asked.
 
 ## Steps
@@ -36,7 +37,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 - One build or test command at a time. Two at once fight over the build lock and the CPU.
 - Run the linter and fix what breaks.
 - Reread the whole diff and remove anything the change doesn't need.
-- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change that adds or alters logic (a branch, a loop, a parser, a data write), follow the `review` skill. A typo, a rename or a doc edit needs none.
+- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change that adds or alters logic (a branch, a loop, a parser, a data write), follow the `rebase` skill, run the type checker and the tests of the modules the change touches, then follow the `review` skill. The full suite comes after the review's fixes, so its one run covers the final code. A typo, a rename or a doc edit needs none.
 
 ## Debt
 
