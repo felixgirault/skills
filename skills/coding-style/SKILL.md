@@ -31,13 +31,13 @@ Formatting is the project formatter's job; never hand-tune layout.
 - Without such instructions:
   - While working, the type checker or compiler only.
   - Once a step is done, only the tests for what it changed, by filter or by file.
-  - The full suite and the type checker once, before reporting; when the change gets a review (last rule below), after the rebase that opens it.
+  - The full suite and the type checker once, before reporting; when the change gets a review (last rule below), between the rebase and the review.
 - Finding what a change broke is a filtered run too: the tests of the modules it touches, then the ones that failed, never everything again.
 - Have a run show every failure, not stop at the first (add the runner's flag, if it has one, to the test command), and fix all those your change caused before the next run: each run may pay for a rebuild.
 - One build or test command at a time. Two at once fight over the build lock and the CPU.
 - Run the linter and fix what breaks.
 - Reread the whole diff and remove anything the change doesn't need.
-- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change that adds or alters logic (a branch, a loop, a parser, a data write), follow the `review` skill, from its rebase on. A typo, a rename or a doc edit needs none.
+- Unless you are a subagent, or the `build` skill reviews the change at its finish: before reporting a change that adds or alters logic (a branch, a loop, a parser, a data write), follow the `rebase` skill, then the `review` skill. A typo, a rename or a doc edit needs none.
 
 ## Debt
 
