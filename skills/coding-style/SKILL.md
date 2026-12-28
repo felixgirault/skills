@@ -78,17 +78,17 @@ End with:
 
 ## State
 
-For state that changes at runtime, when your change adds it or adds to it. Never a reason to refactor state the change leaves alone.
+Only for runtime state your change adds or extends, even where the repo uses flags. Leave other state as it is.
 
-- Before adding a bool, an optional or a sentinel (`NaN`, `0`, `-1`) beside another one, name every state, the in-between ones too. If any combination means nothing, use one enum or tagged union, each state's data inside its variant.
+- Before adding a flag, an optional or a sentinel (`NaN`, `0`, `-1`) beside related state, name every state, in-between ones too. If some combination means nothing, fold that group, and no other, into one enum or tagged union (or the language's closest form), each state's data inside its variant.
   ```
   before: dragging: bool, startY: number or NaN, startValue: number or none
   after:  Idle | Pressed { startY } | Dragging { startY, startValue }
   ```
-  "Pressed, not moved yet" now has a name, so a click can't write a value.
-- After an await, or any wait, check that what you asked for is still current (that same dialog, not just any open one) before writing to it.
-- Change state shared between threads in one atomic step that also checks the state it leaves (a compare-and-swap, or one lock around the read and the write), never in several stores. Otherwise a late "done" overwrites a cancel.
-- Leave alone: settings, view or serialised data, one-step event results, truly independent flags, and lock-free code with its own model test.
+  A click ends in `Pressed`, so it writes no value.
+- After any wait (async call, callback, timer), write only if what asked is still current: the same dialog and its latest request, not just any open dialog.
+- Change state shared between threads in one atomic step that checks the state it leaves, never in several stores: a late "done" must not overwrite a cancel. Never add a lock to a thread that must not block.
+- Doesn't apply to settings, view or serialised data, one-step event results, independent flags, or lock-free code with its own model test.
 
 ## Naming
 
