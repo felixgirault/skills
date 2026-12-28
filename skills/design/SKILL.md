@@ -85,7 +85,7 @@ Examples of the user asking these: "does this fit all kinds of music?", "is the 
 - Before asking for approval, follow the `review` skill on the written ADR, and fix or answer its findings.
 - For a trivial change, ask whether to skip the ADR; never skip it unasked.
 - Once approved, load the `coding-style` skill, then commit the ADR as the first commit of its branch (`feature-*` or `fix-*`, from an up-to-date `main`).
-- Approval can come without a go ("approve, but don't start"). Commit the decision and stop.
+- Approval can come without a go ("approve, but don't start"). Commit the decision and stop. In a project with a merge queue, mark its pull request ready first (`pull-request` skill), so the decision lands alone: the build starts later, on a new branch from the target.
 
 ## When corrected
 
