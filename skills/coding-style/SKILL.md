@@ -14,7 +14,7 @@ Formatting is the project formatter's job; never hand-tune layout.
 - Unless you are the builder, load the `build` skill for a change that takes several steps or implements an ADR.
 - Make a small, contained change yourself, following the rules below.
 - A branch has one owner. Anyone else adds work on a child branch created from it.
-- Never push or open a pull request unless asked.
+- Never push or open a pull request unless asked, or unless the project's agent instructions say its changes land through a merge queue: then follow the `pull-request` skill. The builder leaves both to its caller.
 
 ## Steps
 

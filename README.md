@@ -10,6 +10,10 @@ npx skills add felixgirault/skills -g
 
 On Windows, add `--copy` if symlinks fail. Update with `npx skills update -g`.
 
+## Merge queue
+
+With many agents on one repository, each stops at a ready pull request (`pull-request` skill), and one session lands them in turn (`land` skill). A project opts in with a line in its agent instructions: `Changes land through a merge queue.`
+
 ## Claude Code
 
 In Claude Code, use the plugin instead (it also installs the `builder` agent, and avoids loading duplicate skills):

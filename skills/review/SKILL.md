@@ -12,7 +12,7 @@ You are the caller: reviewers read and report; you brief them, merge their findi
 
 Start the three reviewers in one message, each a fresh general-purpose subagent (**A** and **B** on **strong**, **C** on **standard**; in Claude Code: `opus`/`sonnet` at `medium`, in Antigravity: `pro`/`inherit`, otherwise the session model), given the target, the brief or the user's request, and which checks already ran. Not your conclusions. If the harness has no subagents, run the three passes yourself in order and note in the verdict that the review was not independent.
 
-- The target: the branch and its base, with the repo's absolute path when it isn't the working directory. With no git history to diff (no repo, or edits not committed to a branch), the changed files' paths instead.
+- The target: the branch and its base (the commit its own work starts from, not the tip of a `main` that moved since), with the repo's absolute path when it isn't the working directory. With no git history to diff (no repo, or edits not committed to a branch), the changed files' paths instead.
 - Each brief opens with: "You are a reviewer. Change no file, start no review and no fix of your own, don't build or run tests: they already ran. Start from the diff and read only the callers, spec, rules or ADR needed to find and verify findings. Report the findings and stop." Then give it its reviewer's instructions below, fallback included.
 
 The reviewers:
